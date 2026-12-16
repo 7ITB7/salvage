@@ -3,165 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1f2226">
-<link rel="icon" href="data:,">
-<title>Salvage — build free tools from GitHub parts</title>
+<meta name="theme-color" content="#E2E5E0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h20l4 4v24H2V6z' fill='%23E9D7A3'/%3E%3Ccircle cx='9' cy='9' r='3' fill='%231A211F'/%3E%3C/svg%3E">
+<title>Salvage: build free tools from GitHub parts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* ================================================================
-   SALVAGE — "salvage yard" style
-   Corrugated steel panels, hazard-stripe header, safety-orange
-   stencil type, parts tagged like scrapyard inventory. Everything you
-   find on GitHub is a part; everything you build is a machine.
+   SALVAGE v2 — "parts bin"
+   Zinc-plate surfaces, cobalt for actions, and one loud thing:
+   manila hang-tags on every idea and every AI verdict, the way a
+   yard tags the parts worth keeping.
    ================================================================ */
 :root{
-  --bg:#1f2226;--panel:#2b2f35;--panel2:#353a41;--fg:#ece8df;--fg2:#a7a299;--line:#474d56;
-  --org:#ff6b1a;--yel:#f2c230;--grn:#5cb86c;--red:#e5484d;--blu:#58a6ff;
-  --stencil:Impact,"Haettenschweiler","Arial Narrow Bold","Franklin Gothic Bold",sans-serif-condensed,"Arial Black",sans-serif;
-  --body:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --zinc:#E2E5E0;--plate:#F5F6F2;--plate2:#EBEEE8;--ink:#1A211F;--ink2:#545E59;--rule:#C6CCC4;
+  --cobalt:#2340C8;--cobalt2:#1A31A0;--onco:#FFFFFF;
+  --manila:#E9D7A3;--manila2:#D6C080;--tagink:#3A311A;--tagink2:#6E5F3A;
+  --ok:#24734A;--warn:#9A6609;--bad:#B0352A;
+  --okbg:#D9EEDF;--warnbg:#F6E7C2;--badbg:#F6D9D4;
+  --display:"Big Shoulders Display","Big Shoulders","Arial Narrow","Helvetica Neue Condensed",sans-serif;
+  --body:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
 }
+@media (prefers-color-scheme:dark){:root{
+  --zinc:#141817;--plate:#1C2120;--plate2:#232927;--ink:#E4E8E3;--ink2:#9BA59F;--rule:#333B38;
+  --cobalt:#8197FF;--cobalt2:#A3B3FF;--onco:#0C1236;
+  --ok:#6CC592;--warn:#E3B24E;--bad:#F2806F;
+  --okbg:#183324;--warnbg:#3A2E12;--badbg:#3D1D19;
+  color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 var(--body);-webkit-text-size-adjust:100%}
-body{padding-bottom:calc(70px + env(safe-area-inset-bottom));background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 16px)}
-a{color:var(--blu)}
+html,body{margin:0;background:var(--zinc);color:var(--ink);font:16px/1.5 var(--body);-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--cobalt);text-underline-offset:2px}
 button,input,select,textarea{font:inherit;color:inherit}
-header.top{position:sticky;top:0;z-index:20;background:#16181b;padding:10px 14px 9px;display:flex;align-items:flex-end;gap:10px;border-bottom:7px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--yel) 0 10px,#16181b 10px 20px) 7}
-.logo{font:400 26px/1 var(--stencil);letter-spacing:.06em;color:var(--org);text-transform:uppercase}
-.tagline{font:11px/1.25 var(--mono);color:var(--fg2);margin-left:auto;text-align:right}
-#rate{font:11px var(--mono);color:var(--fg2)}
-main{max-width:780px;margin:0 auto;padding:12px}
+::selection{background:var(--manila);color:var(--tagink)}
+
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--zinc) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+header.top .in{max-width:720px;margin:0 auto;padding:10px 16px 9px;display:flex;align-items:baseline;gap:12px}
+.mark{font:800 30px/1 var(--display);letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.mark i{font-style:normal;color:var(--cobalt)}
+.tagline{font-size:13px;color:var(--ink2)}
+#rate{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
+
+main{max-width:720px;margin:0 auto;padding:6px 16px 20px}
 .view{display:none}.view.on{display:block}
-h2{font:400 18px/1.1 var(--stencil);letter-spacing:.08em;text-transform:uppercase;color:var(--org);margin:22px 0 8px;display:flex;gap:10px;align-items:center}
-h2::after{content:"";flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 12px)}
-h3{font:700 15px/1.2 var(--body);margin:12px 0 6px}
+h1{font:800 44px/.95 var(--display);margin:22px 0 10px;letter-spacing:-.005em}
+h2{font:700 26px/1.05 var(--display);margin:34px 0 10px;letter-spacing:.005em}
+h3{font:700 16px/1.3 var(--body);margin:14px 0 6px}
 p{margin:6px 0 10px}
-.small{font-size:13px}.muted{color:var(--fg2)}.mono{font-family:var(--mono)}
+.lede{font-size:16px;color:var(--ink2);max-width:60ch;margin:0 0 14px}
+.small{font-size:14px}.muted{color:var(--ink2)}.mono{font-family:var(--mono)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;margin:10px 0;background-image:radial-gradient(circle at 8px 8px,#5a616b 2px,transparent 2.6px),radial-gradient(circle at calc(100% - 8px) 8px,#5a616b 2px,transparent 2.6px),radial-gradient(circle at 8px calc(100% - 8px),#5a616b 2px,transparent 2.6px),radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#5a616b 2px,transparent 2.6px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{background:var(--plate);border:1px solid var(--rule);border-radius:16px;padding:16px;margin:12px 0}
 label.f{display:block}
-label.f>span{display:block;font:700 11px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--fg2);margin-bottom:3px}
-input[type=text],input[type=password],input[type=url],input[type=number],input[type=color],select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:5px;background:#17191c;padding:8px 10px}
-input[type=color]{padding:3px;height:44px}
-textarea{min-height:110px;resize:vertical;font:13px/1.4 var(--mono)}
-input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
-.btn{min-height:44px;border:0;background:var(--org);color:#1a1205;border-radius:5px;padding:8px 14px;font:400 16px/1 var(--stencil);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
-.btn.sm{min-height:36px;padding:6px 10px;font-size:14px}
+label.f>span{display:block;font:700 14px/1.3 var(--body);color:var(--ink);margin-bottom:5px}
+input[type=text],input[type=password],input[type=url],input[type=number],input[type=tel],input[type=color],select,textarea{width:100%;min-height:48px;border:1.5px solid var(--rule);border-radius:10px;background:var(--plate);padding:10px 12px}
+input[type=color]{padding:4px;height:48px}
+textarea{min-height:110px;resize:vertical;font:14px/1.45 var(--mono)}
+textarea.plain{font:16px/1.45 var(--body)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px color-mix(in srgb,var(--cobalt) 25%,transparent)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.btn{min-height:48px;border:0;background:var(--cobalt);color:var(--onco);border-radius:12px;padding:10px 18px;font:700 16px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:active{background:var(--cobalt2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.ghost:active{background:var(--plate2)}
+.btn.sm{min-height:40px;padding:8px 13px;font-size:15px;border-radius:10px}
+.btn.wide{width:100%}
 .btn:disabled{opacity:.45;cursor:default}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:36px;border:1.5px solid var(--line);border-radius:18px;background:var(--panel2);padding:5px 12px;font-size:13px;cursor:pointer}
-.chip.on{border-color:var(--org);background:var(--org);color:#1a1205;font-weight:700}
-.note{border-left:4px solid var(--blu);background:var(--panel2);padding:9px 11px;margin:10px 0;font-size:13.5px;border-radius:0 5px 5px 0}
-.note.warn{border-color:var(--yel)}.note.bad{border-color:var(--red)}.note.ok{border-color:var(--grn)}
-/* reels */
-.reels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.reel{background:#17191c;border:1.5px solid var(--line);border-radius:6px;padding:9px 10px 8px;min-height:104px;display:flex;flex-direction:column}
-.reel.lock{border-color:var(--yel)}
-.reel .k{font:400 12px/1 var(--stencil);letter-spacing:.12em;color:var(--org);text-transform:uppercase}
-.reel .v{font-weight:700;font-size:15px;margin:5px 0 2px;line-height:1.25}
-.reel .d{font-size:12px;color:var(--fg2);flex:1}
-.reel .ctl{display:flex;gap:6px;margin-top:6px}
-.reel .ctl button{flex:1;min-height:34px;border:1px solid var(--line);background:var(--panel2);border-radius:4px;font-size:12px;cursor:pointer}
-.reel.lock .ctl .lk{background:var(--yel);color:#1a1205;font-weight:700}
-.idea{background:#fff8ec;color:#1d1a14;border-radius:4px;padding:14px 14px 12px;margin:12px 0;position:relative;box-shadow:0 2px 0 #000}
-.idea::before{content:"";position:absolute;left:12px;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid #c8bca6}
-.idea .nm{font:400 22px/1.1 var(--stencil);letter-spacing:.03em;color:#b3420b;text-transform:uppercase;margin-top:4px}
-.idea .pitch{margin:6px 0;font-size:14.5px}
-.idea ul{margin:6px 0;padding-left:18px;font-size:13.5px}
-.idea .lbl{font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#7a6c55;margin-top:8px}
-.idea .btn.ghost{color:#1d1a14;border-color:#c8bca6}
-.verdict{display:inline-block;font:700 12px/1 var(--body);padding:5px 8px;border-radius:3px;margin-top:6px}
-.verdict.fresh{background:#d8f3dc;color:#1b5e20}.verdict.some{background:#fff3c4;color:#7a5a00}.verdict.crowded{background:#ffd9d6;color:#8a1c14}
-/* parts */
-.part{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--org);border-radius:5px;padding:10px 12px;margin:10px 0;cursor:pointer;position:relative}
-.part .nm{font-weight:700;font-size:15.5px;word-break:break-word;padding-right:60px}
-.part .ds{font-size:13.5px;color:var(--fg2);margin:3px 0}
-.part .meta{font:12px var(--mono);color:var(--fg2);display:flex;gap:10px;flex-wrap:wrap;margin-top:5px}
-.part .stars{position:absolute;right:10px;top:9px;font:400 16px var(--stencil);color:var(--yel)}
-.lic{font:700 11px/1 var(--body);padding:3px 6px;border-radius:3px}
-.lic.ok{background:#1f4d2a;color:#b6f2c2}.lic.copy{background:#55430f;color:#ffe08a}.lic.none{background:#5a1d1f;color:#ffc2c4}
-.item{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:10px 12px;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;border:1.5px solid var(--rule);border-radius:20px;background:var(--plate);padding:7px 14px;font-size:14px;cursor:pointer}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--zinc);font-weight:700}
+.note{border-left:3px solid var(--cobalt);background:var(--plate2);padding:10px 13px;margin:10px 0;font-size:14.5px;border-radius:0 10px 10px 0}
+.note.warn{border-color:var(--warn)}.note.bad{border-color:var(--bad)}.note.ok{border-color:var(--ok)}
+
+/* reels: four parts-bin drawers */
+.reels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reel{background:var(--plate);border:1.5px solid var(--rule);border-radius:12px;padding:16px 12px 10px;min-height:118px;display:flex;flex-direction:column;position:relative}
+.reel::before{content:"";position:absolute;top:7px;left:50%;width:34px;height:4px;margin-left:-17px;border-radius:2px;background:var(--rule)}
+.reel.lock{border-color:var(--cobalt)}.reel.lock::before{background:var(--cobalt)}
+.reel .k{font-size:13px;color:var(--ink2)}
+.reel .v{font:700 22px/1.05 var(--display);margin:4px 0 3px}
+.reel .d{font-size:13px;color:var(--ink2);flex:1}
+.reel .ctl{display:flex;gap:6px;margin-top:8px}
+.reel .ctl button{flex:1;min-height:38px;border:1px solid var(--rule);background:var(--plate2);border-radius:8px;font-size:13px;cursor:pointer}
+.reel.lock .ctl .lk{background:var(--cobalt);border-color:var(--cobalt);color:var(--onco);font-weight:700}
+
+/* the hang-tag: ideas and AI verdicts */
+.tag,.idea{position:relative;background:var(--manila);color:var(--tagink);padding:22px 18px 16px 18px;margin:16px 0;border-radius:4px;
+  clip-path:polygon(18px 0,calc(100% - 4px) 0,100% 4px,100% 100%,0 100%,0 18px);
+  background-image:repeating-linear-gradient(0deg,rgba(80,60,20,.035) 0 1px,transparent 1px 3px)}
+.tag::before,.idea::before{content:"";position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--zinc);box-shadow:0 0 0 4px var(--manila2)}
+.tag a,.idea a{color:#2A3A9A}
+.tag .nm,.idea .nm{font:800 28px/1 var(--display);margin:0 0 8px 30px;letter-spacing:.005em}
+.tag .pitch,.idea .pitch{margin:6px 0;font-size:16px}
+.tag ul,.idea ul{margin:4px 0 6px;padding-left:20px;font-size:15px}
+.tag li,.idea li{margin:3px 0}
+.tag .lbl,.idea .lbl{font:700 14px/1.2 var(--body);color:var(--tagink2);margin-top:12px}
+.tag .btn.ghost,.idea .btn.ghost{color:var(--tagink);border-color:var(--manila2);background:rgba(255,255,255,.25)}
+.tag .btn:not(.ghost),.idea .btn:not(.ghost){background:var(--tagink);color:var(--manila)}
+.tag .small,.idea .small{color:var(--tagink2)}
+.tag .meter{display:inline-block;font:800 15px/1 var(--display);background:var(--tagink);color:var(--manila);padding:5px 8px 4px;border-radius:3px;margin:0 0 6px 30px}
+.verdict{display:inline-block;font:700 13px/1 var(--body);padding:6px 9px;border-radius:6px;margin-top:6px}
+.verdict.fresh,.verdict.clean{background:var(--okbg);color:var(--ok)}.verdict.some,.verdict.check{background:var(--warnbg);color:var(--warn)}.verdict.crowded,.verdict.danger{background:var(--badbg);color:var(--bad)}
+.tag .verdict.fresh,.tag .verdict.clean{background:#CFE6CF;color:#1E5A34}.tag .verdict.some,.tag .verdict.check{background:#F3DFA4;color:#6E4C05}.tag .verdict.crowded,.tag .verdict.danger{background:#F0C4BC;color:#8A2219}
+
+/* parts: plain rows, not cards */
+.list{border-top:1px solid var(--rule);margin-top:6px}
+.part{padding:14px 2px;border-bottom:1px solid var(--rule);cursor:pointer;position:relative}
+.part .nm{font-weight:700;font-size:16px;word-break:break-word;padding-right:76px}
+.part .ds{font-size:14.5px;color:var(--ink2);margin:3px 0}
+.part .meta{font-size:13px;color:var(--ink2);display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.part .stars{position:absolute;right:2px;top:12px;font:700 20px/1 var(--display);color:var(--ink)}
+.part.solo{cursor:default;border:0;padding-top:4px}
+.part input[type=checkbox]{width:22px;height:22px;margin:0 10px 0 0;vertical-align:-5px}
+.lic{font:700 12.5px/1 var(--body);padding:5px 8px;border-radius:6px}
+.lic.ok{background:var(--okbg);color:var(--ok)}.lic.copy{background:var(--warnbg);color:var(--warn)}.lic.none{background:var(--badbg);color:var(--bad)}
+.item{padding:14px 0;border-bottom:1px solid var(--rule)}
+.item:first-child{border-top:1px solid var(--rule)}
 .item .nm{font-weight:700}
-.steps{list-style:none;padding:0;margin:8px 0}
-.steps li{padding:6px 0 6px 28px;position:relative;font-size:14px}
-.steps li::before{content:"○";position:absolute;left:4px;color:var(--fg2)}
-.steps li.done::before{content:"✓";color:var(--grn);font-weight:700}
-.steps li.run::before{content:"◐";color:var(--yel)}
-.steps li.err::before{content:"✗";color:var(--red);font-weight:700}
-.starter{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.starter button{text-align:left;background:var(--panel2);border:1.5px solid var(--line);border-radius:6px;padding:10px;min-height:86px;cursor:pointer}
-.starter button.on{border-color:var(--org);box-shadow:inset 0 0 0 1px var(--org)}
-.starter b{display:block;font:400 17px/1.1 var(--stencil);letter-spacing:.05em;color:var(--org);text-transform:uppercase;margin-bottom:4px}
-.starter span{font-size:12.5px;color:var(--fg2)}
-.fieldrow{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
-.fieldrow input[type=checkbox]{width:20px;height:20px;flex:none}
-.fieldrow code{flex:1;word-break:break-all;font-size:12px}
-.fieldrow input[type=text]{min-height:34px;padding:4px 8px;flex:1}
-iframe.prev{width:100%;height:520px;border:2px solid var(--line);border-radius:6px;background:#fff}
-iframe.readme{width:100%;height:420px;border:1px solid var(--line);border-radius:6px;background:#fff}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#16181b;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;min-height:58px;border:0;background:transparent;color:var(--fg2);font:400 13px/1.1 var(--stencil);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-nav.tabs button.on{color:var(--org);box-shadow:inset 0 3px 0 var(--org)}
-nav.tabs .i{display:block;font:17px/1 var(--body);margin-bottom:4px}
-.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto}
-.sheet .bar{position:sticky;top:0;z-index:2;background:#16181b;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:8px;padding:8px 10px}
+.steps{list-style:none;padding:0;margin:10px 0}
+.steps li{padding:7px 0 7px 30px;position:relative;font-size:15px}
+.steps li::before{content:"";position:absolute;left:6px;top:13px;width:10px;height:10px;border-radius:50%;border:2px solid var(--rule)}
+.steps li.done::before{background:var(--ok);border-color:var(--ok)}
+.steps li.run::before{border-color:var(--cobalt);border-top-color:transparent;animation:sp .8s linear infinite}
+.steps li.err::before{background:var(--bad);border-color:var(--bad);border-radius:2px}
+.starter{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.starter button{text-align:left;background:var(--plate);border:1.5px solid var(--rule);border-radius:12px;padding:12px;min-height:96px;cursor:pointer}
+.starter button.on{border-color:var(--cobalt);box-shadow:inset 0 0 0 1px var(--cobalt)}
+.starter b{display:block;font:700 21px/1.05 var(--display);margin-bottom:5px}
+.starter span{font-size:13.5px;color:var(--ink2)}
+.fieldrow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.fieldrow input[type=checkbox]{width:22px;height:22px;flex:none}
+.fieldrow code{flex:1;word-break:break-all;font-size:12.5px}
+.fieldrow input[type=text]{min-height:40px;padding:6px 10px;flex:1}
+iframe.prev{width:100%;height:560px;border:1.5px solid var(--rule);border-radius:12px;background:#fff}
+iframe.readme{width:100%;height:420px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--plate);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;min-height:62px;border:0;background:transparent;color:var(--ink2);font:700 12.5px/1.1 var(--body);cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.on{color:var(--ink)}
+nav.tabs button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--cobalt)}
+
+.sheet{position:fixed;inset:0;z-index:40;background:var(--zinc);overflow:auto}
+.sheet .bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--zinc) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:10px;padding:8px 12px}
 .sheet .bar .t{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sheet .inner{max-width:780px;margin:0 auto;padding:10px 12px 100px}
-details.g{background:var(--panel);border:1px solid var(--line);border-radius:5px;margin:8px 0;padding:0 12px}
-details.g summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
-details.g summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--org)}
-details.g[open] summary::after{content:"–"}
-details.g ol,details.g ul{margin:0 0 12px;padding-left:20px}
-details.g li{margin:5px 0;font-size:14px}
-code{font:12.5px var(--mono);background:#17191c;border:1px solid var(--line);padding:1px 4px;border-radius:3px;word-break:break-word}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--fg2);border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+.sheet .inner{max-width:720px;margin:0 auto;padding:10px 16px 110px}
+details.g{border-bottom:1px solid var(--rule);margin:0;padding:0 2px}
+details.g:first-of-type{border-top:1px solid var(--rule)}
+details.g summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
+details.g summary::-webkit-details-marker{display:none}
+details.g summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg) translate(-3px,-3px);transition:transform .15s}
+details.g[open] summary::after{transform:rotate(-135deg)}
+details.g ol,details.g ul{margin:0 0 14px;padding-left:22px}
+details.g li{margin:6px 0;font-size:15px}
+code{font:13px var(--mono);background:var(--plate2);border:1px solid var(--rule);padding:1px 5px;border-radius:5px;word-break:break-word}
+pre.code{font:12.5px/1.45 var(--mono);background:var(--plate2);border:1px solid var(--rule);border-radius:8px;padding:9px;overflow:auto;max-height:220px;white-space:pre-wrap;word-break:break-word;margin:6px 0}
+pre.code.old{border-left:3px solid var(--bad)}pre.code.new{border-left:3px solid var(--ok)}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid var(--ink2);border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--yel);color:#1a1205;font-weight:700;padding:10px 14px;border-radius:4px;font-size:13.5px;z-index:60;max-width:90vw}
-#boxed{background:var(--red);color:#fff;padding:10px 14px;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--zinc);font-weight:700;padding:11px 16px;border-radius:10px;font-size:14.5px;z-index:60;max-width:90vw}
+#boxed{background:var(--bad);color:#fff;padding:10px 14px;font-size:14px}
 #boxed a{color:#fff;font-weight:700}
-@media (max-width:420px){.reels,.starter,.grid2{grid-template-columns:1fr}}
+
+/* wish (the hero) */
+.wish{margin:8px 0 6px}
+.wish textarea{min-height:96px;font:20px/1.35 var(--body);border-width:2px;border-color:var(--ink);background:var(--plate)}
+.wish .examples{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.wish .examples::-webkit-scrollbar{display:none}
+.wish .examples button{flex:none;border:1px dashed var(--rule);background:transparent;border-radius:18px;padding:7px 12px;font-size:14px;color:var(--ink2);cursor:pointer;min-height:38px}
+.aicost{font-size:13px;color:var(--ink2)}
+.find{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.find:last-child{border-bottom:0}
+.find .dot{flex:none;width:11px;height:11px;border-radius:50%;margin-top:6px;background:var(--rule)}
+.find .dot.bad{background:var(--bad)}.find .dot.warn{background:var(--warn)}.find .dot.ok{background:var(--ok)}.find .dot.info{background:var(--cobalt)}
+.find b{display:block}
+.find span{color:var(--ink2);font-size:14px}
+.edit{border-bottom:1px solid var(--rule);padding:6px 0}
+.edit summary{cursor:pointer;font-size:14.5px;min-height:36px;display:flex;align-items:center}
+.meterbar{height:8px;border-radius:4px;background:var(--plate2);overflow:hidden;border:1px solid var(--rule)}
+.meterbar i{display:block;height:100%;background:var(--cobalt)}
+.split{display:flex;gap:8px}
+.split>*{flex:1}
+@media (max-width:440px){.reels,.starter,.grid2{grid-template-columns:1fr}h1{font-size:38px}.tagline{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="boxed" hidden>This preview can't reach GitHub. Open the hosted copy: <a href="https://7itb7.github.io/salvage/" target="_blank" rel="noopener">7itb7.github.io/salvage</a></div>
-<header class="top"><div class="logo">Salvage</div><div class="tagline">free tools from github parts<br><span id="rate"></span></div></header>
+<header class="top"><div class="in"><a class="mark" href="#ideas" data-go="ideas">Salvage</a><span class="tagline">Free tools from GitHub parts</span><span id="rate"></span></div></header>
 
 <main>
 <!-- ============================ IDEAS ============================ -->
 <section class="view on" id="v-ideas">
-  <p class="small muted">Spin four reels: a free data source, a kind of tool, who it's for, and a twist. Lock what you like, spin the rest. Then check whether it already exists on GitHub before you build it.</p>
-  <div class="row" style="margin-bottom:8px">
-    <select id="srcPool" style="flex:1"><option value="cur">Sources: hand-picked (tested to work in a browser)</option><option value="pa">Sources: 600+ free APIs (public-apis list, no key, browser-friendly)</option><option value="all">Sources: everything on the public-apis list</option></select>
+  <div class="wish">
+    <h1>What do you wish existed?</h1>
+    <p class="lede">Describe a tool in one sentence. Salvage plans it, tests a free data source and digs through GitHub for parts that already do most of the job.</p>
+    <textarea id="wishIn" class="plain" placeholder="A page that tells me when a recalled food is sold in Connecticut"></textarea>
+    <div class="examples" id="wishEx"></div>
+    <button class="btn wide" id="wishGo">Plan it</button>
+    <p class="aicost" id="wishCost"></p>
+  </div>
+  <div id="wishOut"></div>
+
+  <h2>Or spin for one</h2>
+  <p class="small muted">Four drawers: a free data source, a kind of tool, who it's for and a twist. Lock the ones you like and spin the rest.</p>
+  <div class="row" style="margin-bottom:10px">
+    <select id="srcPool" style="flex:1" aria-label="Which sources to spin"><option value="cur">Hand-picked sources that work in a browser</option><option value="pa">600+ free APIs with no key (public-apis list)</option><option value="all">Everything on the public-apis list</option></select>
   </div>
   <div class="reels" id="reels"></div>
-  <button class="btn" id="spin" style="width:100%;margin-top:10px">Spin</button>
+  <button class="btn wide" id="spin" style="margin-top:12px">Spin</button>
   <div id="ideaOut"></div>
   <h2>Data sources</h2>
-  <div class="row"><input type="text" id="srcQ" placeholder="Search sources, e.g. weather, recalls, books" style="flex:1"><select id="srcCat" style="max-width:46%"></select></div>
+  <div class="row"><input type="text" id="srcQ" placeholder="Search sources, e.g. weather, recalls, books" style="flex:1" aria-label="Search sources"><select id="srcCat" style="max-width:46%" aria-label="Category"></select></div>
   <div id="srcList"></div>
 </section>
 
 <!-- ============================ PARTS ============================ -->
 <section class="view" id="v-parts">
-  <p class="small muted">Search GitHub for open-source tools you can copy and publish for free. Only copy code whose license allows it.</p>
-  <div class="row"><input type="text" id="pQ" placeholder="What are you looking for? e.g. invoice, flashcards, map" style="flex:1"><button class="btn" id="pGo">Search</button></div>
+  <h1>Parts</h1>
+  <p class="lede">Search GitHub for open-source tools you can copy, X-ray for anything shady, change by talking and publish free.</p>
+  <div class="row"><input type="text" id="pQ" placeholder="invoice, flashcards, map…" style="flex:1" aria-label="Search GitHub"><button class="btn" id="pGo">Search</button></div>
   <h2>Shelves</h2>
   <div class="chips" id="pPresets"></div>
-  <div class="grid2" style="margin-top:10px">
+  <div class="grid2" style="margin-top:14px">
     <label class="f"><span>Minimum stars</span><select id="pStars"><option value="0">Any</option><option value="10">10+</option><option value="50" selected>50+</option><option value="200">200+</option><option value="1000">1,000+</option></select></label>
     <label class="f"><span>Updated</span><select id="pFresh"><option value="">Any time</option><option value="365">Last year</option><option value="730" selected>Last 2 years</option></select></label>
     <label class="f"><span>License</span><select id="pLic"><option value="perm" selected>Free to reuse (permissive)</option><option value="any">Any license</option><option value="all">Show everything</option></select></label>
     <label class="f"><span>Sort</span><select id="pSort"><option value="stars">Most stars</option><option value="updated">Recently updated</option><option value="">Best match</option></select></label>
   </div>
   <div id="pOut"></div>
-  <div class="row" style="justify-content:center"><button class="btn ghost" id="pMore" hidden>Load more</button></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" id="pMore" hidden>Load more</button></div>
 </section>
 
 <!-- ============================ BUILD ============================ -->
 <section class="view" id="v-build">
-  <p class="small muted">Pick a starter, fill in the blanks, preview it, then publish. No code and no AI needed. Every starter is a complete single-file app.</p>
+  <h1>Build</h1>
+  <p class="lede">Pick a starter, fill in the blanks, preview it, then publish. Every starter is a complete single-file app.</p>
   <div class="starter" id="starters"></div>
   <div id="bForm"></div>
   <h2>Look</h2>
@@ -169,8 +252,8 @@ code{font:12.5px var(--mono);background:#17191c;border:1px solid var(--line);pad
     <label class="f"><span>Theme</span><select id="bTheme"></select></label>
     <label class="f"><span>Accent colour</span><input type="color" id="bAcc"></label>
   </div>
-  <label class="f" style="margin-top:8px"><span>Footer line (optional)</span><input type="text" id="bFoot" placeholder="e.g. Made by Kepa · data from USGS"></label>
-  <div class="row" style="margin-top:12px"><button class="btn" id="bPrev">Preview</button><button class="btn ghost" id="bDl">Download files</button></div>
+  <label class="f" style="margin-top:10px"><span>Footer line (optional)</span><input type="text" id="bFoot" placeholder="Made by Kepa, data from USGS"></label>
+  <div class="row" style="margin-top:14px"><button class="btn" id="bPrev">Preview</button><button class="btn ghost" id="bDl">Download files</button></div>
   <div id="bPrevBox"></div>
   <h2>Publish free</h2>
   <div class="panel">
@@ -178,37 +261,45 @@ code{font:12.5px var(--mono);background:#17191c;border:1px solid var(--line);pad
       <label class="f"><span>Put it in</span><select id="bOwner"><option value="">Unlock your token in Setup</option></select></label>
       <label class="f"><span>Repo name (becomes the web address)</span><input type="text" id="bRepo" placeholder="my-tool"></label>
     </div>
-    <label class="f" style="margin-top:8px"><span>Short description</span><input type="text" id="bDesc" placeholder="One line about what it does"></label>
-    <label class="row small" style="margin-top:8px;gap:8px;flex-wrap:nowrap"><input type="checkbox" id="bMit" checked style="width:20px;height:20px"> Add an MIT license (lets others reuse it, keeps your name on it)</label>
-    <button class="btn" id="bPub" style="width:100%;margin-top:10px">Publish to GitHub Pages</button>
+    <label class="f" style="margin-top:10px"><span>Short description</span><input type="text" id="bDesc" placeholder="One line about what it does"></label>
+    <label class="row small" style="margin-top:10px;gap:10px;flex-wrap:nowrap"><input type="checkbox" id="bMit" checked style="width:22px;height:22px;flex:none"> Add an MIT license (lets others reuse it, keeps your name on it)</label>
+    <button class="btn wide" id="bPub" style="margin-top:12px">Publish to GitHub Pages</button>
     <ul class="steps" id="bSteps"></ul>
   </div>
 </section>
 
 <!-- ============================ MINE ============================ -->
 <section class="view" id="v-mine">
+  <h1>Mine</h1>
   <h2>Saved ideas</h2><div id="mIdeas"></div>
-  <h2>Saved parts</h2><div id="mParts"></div>
+  <h2>Saved parts</h2>
+  <p class="small muted" id="weldHint">Tick two parts and weld them into one new idea.</p>
+  <div id="mParts"></div>
+  <button class="btn wide" id="weldGo" hidden style="margin-top:10px">Weld these two</button>
+  <div id="weldOut"></div>
   <h2>My repos</h2>
+  <p class="small muted">Change any of your published tools by describing what you want. Every change is saved on GitHub as a new version, so the old one is never lost.</p>
   <div class="row"><button class="btn ghost sm" id="mLoad">Load my repos</button><span class="small muted" id="mMsg"></span></div>
   <div id="mRepos"></div>
   <h2>Backup</h2>
   <div class="row"><button class="btn ghost sm" id="bkOut">Download backup</button><label class="btn ghost sm">Restore<input type="file" id="bkIn" accept=".json" hidden></label></div>
+  <p class="small muted" style="margin-top:18px">The old Salvage is still at <a href="classic.html">classic.html</a> with the same saved ideas and parts.</p>
 </section>
 
 <!-- ============================ SETUP ============================ -->
 <section class="view" id="v-setup">
+  <h1>Setup</h1>
   <h2>GitHub token</h2>
   <div class="panel">
     <div id="tokLocked" hidden>
       <p class="small">A saved token is locked on this device.</p>
-      <div class="row"><input type="password" id="tokPass" placeholder="Passphrase" style="flex:1"><button class="btn" id="tokUnlock">Unlock</button></div>
-      <button class="btn ghost sm" id="tokForget" style="margin-top:8px">Forget saved token</button>
+      <div class="row"><input type="password" id="tokPass" placeholder="Passphrase" style="flex:1" aria-label="Passphrase"><button class="btn" id="tokUnlock">Unlock</button></div>
+      <button class="btn ghost sm" id="tokForget" style="margin-top:10px">Forget saved token</button>
     </div>
     <div id="tokNew">
       <label class="f"><span>Personal access token (classic)</span><input type="password" id="tokIn" autocomplete="off" placeholder="ghp_…"></label>
-      <label class="f" style="margin-top:8px"><span>Passphrase to lock it on this device (optional)</span><input type="password" id="tokNewPass" placeholder="Leave empty to keep it only until you close the tab"></label>
-      <button class="btn" id="tokSave" style="margin-top:8px">Use token</button>
+      <label class="f" style="margin-top:10px"><span>Passphrase to lock it on this device (optional)</span><input type="password" id="tokNewPass" placeholder="Leave empty to keep it only until you close the tab"></label>
+      <button class="btn" id="tokSave" style="margin-top:10px">Use token</button>
     </div>
     <p class="small" id="tokMsg"></p>
     <div id="ownersBox" hidden>
@@ -220,45 +311,65 @@ code{font:12.5px var(--mono);background:#17191c;border:1px solid var(--line);pad
     </div>
   </div>
 
-  <details class="g"><summary>Make the token (5 minutes)</summary><ol>
+  <h2>AI (your OpenRouter key)</h2>
+  <div class="panel">
+    <p class="small muted" style="margin-top:0">Wish, X-ray explain, Remix, Moat check and Weld run on your own OpenRouter key. Everything else in Salvage works without it. Answers are kept on this phone, so asking the same thing twice costs nothing.</p>
+    <label class="f"><span>OpenRouter key</span><input type="password" id="aiKey" autocomplete="off" placeholder="sk-or-…"></label>
+    <div class="row" style="margin-top:10px"><button class="btn sm" id="aiSave">Save key</button><button class="btn ghost sm" id="aiTest">Test it</button><button class="btn ghost sm" id="aiForget">Remove key</button></div>
+    <p class="small" id="aiMsg"></p>
+    <div class="grid2" style="margin-top:6px">
+      <label class="f"><span>Everyday model</span><select id="aiModel"></select></label>
+      <label class="f"><span>Model for changing code</span><select id="aiCodeModel"></select></label>
+    </div>
+    <p class="small muted" id="aiModelNote"></p>
+    <label class="f" style="margin-top:10px"><span>Monthly spending cap (US dollars)</span><input type="number" id="aiCap" min="0.5" step="0.5" inputmode="decimal"></label>
+    <div style="margin-top:12px"><div class="meterbar"><i id="aiBar" style="width:0"></i></div><p class="small muted" id="aiSpend"></p></div>
+    <button class="btn ghost sm" id="aiClear">Clear saved answers</button>
+  </div>
+
+  <details class="g"><summary>Get an OpenRouter key (3 minutes)</summary><ol>
+    <li>Go to <b>openrouter.ai</b> and sign in.</li>
+    <li>Add a few dollars of credit under <b>Credits</b>. A typical Wish or X-ray costs well under a cent with the default model.</li>
+    <li>Open <b>Keys → Create key</b>. Give it a credit limit (for example $5) so it can never spend more than that.</li>
+    <li>Paste it above and tap Save key.</li>
+  </ol></details>
+  <details class="g"><summary>Make the GitHub token (5 minutes)</summary><ol>
     <li>On GitHub: profile picture → <b>Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)</b>.</li>
     <li>Note: <code>salvage</code>. Expiration: <b>90 days</b>.</li>
     <li>Tick <b>repo</b>, <b>workflow</b> and <b>read:org</b>. Nothing else.</li>
     <li>Generate, copy it, paste it above, and set a passphrase so it's stored scrambled.</li>
     <li>When it expires, make a new one the same way.</li>
   </ol><p class="small muted">Why classic? Creating Pages sites needs the "repo" scope, and a classic token can also publish into your organization.</p></details>
-
-  <details class="g" open><summary>Important: keep other people's code in a separate yard</summary>
-    <p class="small">Everything published at <b>7itb7.github.io</b> shares one browser "address". Code you copy from strangers and publish there could read the keys your other apps save in the browser (for example your Google key in Tourniquet). Fix, free and one-time:</p>
+  <details class="g" open><summary>Keep other people's code in a separate yard</summary>
+    <p class="small">Everything published at <b>7itb7.github.io</b> shares one browser "address". Code you copy from strangers and publish there could read the keys your other apps save in the browser, including the AI key above. Fix, free and one-time:</p>
     <ol><li>On GitHub: <b>+ → New organization → Free</b>. Name it something like <code>7itb7-yard</code>.</li><li>Come back, re-enter the token, and choose that organization under "Copies of other people's code go to".</li><li>Copies then live at <b>7itb7-yard.github.io</b>, a separate address that can't see your own apps' data.</li></ol>
   </details>
-
   <details class="g"><summary>The free stack (what costs nothing)</summary><ul>
     <li><b>GitHub Pages</b>: free hosting for public repos. Sites up to 1 GB, soft limit of 100 GB of traffic a month.</li>
     <li><b>GitHub Actions</b>: free robots for public repos. Your robot trackers run on a schedule and save their data back into the repo.</li>
     <li><b>github.dev</b>: a free code editor in the browser. Open any repo and press the <code>.</code> key, or use the Edit button in Mine.</li>
     <li><b>raw.githubusercontent.com</b>: any file in a public repo can be read by any web app, so a repo doubles as a free database.</li>
   </ul></details>
-
   <details class="g"><summary>Rules that matter</summary><ul>
-    <li><b>Licenses:</b> MIT, Apache, BSD, ISC and similar: copy, change and even sell, as long as you keep their license file. GPL/AGPL: allowed, but your version must stay open source under the same license. <b>No license = no permission</b>, look but don't copy.</li>
+    <li><b>Licenses:</b> MIT, Apache, BSD, ISC and similar: copy, change and even sell, as long as you keep their license file. GPL/AGPL: allowed, but your version must stay open source under the same license. <b>No license means no permission</b>: look but don't copy.</li>
     <li><b>Pages is not a store.</b> GitHub's rules say Pages can't be used as free hosting to run an online business, e-commerce site or paid software service. Free tools, portfolios and lead-generation pages are fine; paid apps need other hosting.</li>
     <li><b>Robots:</b> GitHub turns off scheduled robots in public repos after 60 days with no activity. The robot starter commits data on every run, which keeps it active.</li>
-    <li><b>Tokens:</b> never paste your token into a page you didn't build, and never commit it to a repo.</li>
+    <li><b>Tokens and keys:</b> never paste them into a page you didn't build, and never commit them to a repo.</li>
   </ul></details>
+  <p class="small muted" style="margin-top:18px">Prefer the old look? <a href="classic.html">Open Salvage classic</a>.</p>
 </section>
 </main>
 
 <nav class="tabs" id="tabs">
-  <button data-go="ideas" class="on"><span class="i">⚙</span>Ideas</button>
-  <button data-go="parts"><span class="i">⚒</span>Parts</button>
-  <button data-go="build"><span class="i">⛏</span>Build</button>
-  <button data-go="mine"><span class="i">▤</span>Mine</button>
-  <button data-go="setup"><span class="i">⚿</span>Setup</button>
+  <button data-go="ideas" class="on"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Ideas</button>
+  <button data-go="parts"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.5 1.5 0 0 0 2.1 2.1l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.1-.6-.6-2.1z"/></svg>Parts</button>
+  <button data-go="build"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg>Build</button>
+  <button data-go="mine"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l2-3h12l2 3M9 11h6"/></svg>Mine</button>
+  <button data-go="setup"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg>Setup</button>
 </nav>
 
 <div class="sheet" id="sheet" hidden>
-  <div class="bar"><button class="btn ghost sm" id="shClose">← Back</button><div class="t" id="shTitle"></div></div>
+  <div class="bar"><button class="btn ghost sm" id="shClose">Back</button><div class="t" id="shTitle"></div></div>
   <div class="inner" id="shBody"></div>
 </div>
 
@@ -474,7 +585,7 @@ async function unlockToken(pass){const o=store.get('sv.tok',null);if(!o)throw ne
 function drawTokState(){const saved=!!store.get('sv.tok',null);$('#tokLocked').hidden=!saved||!!TOKEN;$('#tokNew').hidden=saved&&!TOKEN}
 async function useToken(tok){TOKEN=tok.trim();$('#tokMsg').innerHTML='<span class="spin"></span> Checking token…';
   try{ME=await gh('/user');try{ORGS=(await gh('/user/orgs')).map(o=>o.login)}catch(e){ORGS=[]}
-    $('#tokMsg').innerHTML='✓ Signed in as <b>'+esc(ME.login)+'</b>'+(ORGS.length?' · organizations: '+ORGS.map(esc).join(', '):'');drawOwners();drawTokState();return true}
+    $('#tokMsg').innerHTML='Signed in as <b>'+esc(ME.login)+'</b>'+(ORGS.length?' · organizations: '+ORGS.map(esc).join(', '):'');drawOwners();drawTokState();return true}
   catch(e){TOKEN='';ME=null;$('#tokMsg').textContent='✗ '+e.message;return false}}
 function drawOwners(){if(!ME)return;const all=[ME.login,...ORGS];if(!all.includes(S.own))S.own=ME.login;if(!all.includes(S.copy))S.copy=ORGS[0]||ME.login;saveS();
   const opts=v=>all.map(o=>'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('');$('#ownOwner').innerHTML=opts(S.own);$('#copyOwner').innerHTML=opts(S.copy);$('#bOwner').innerHTML=opts(S.own);$('#ownersBox').hidden=false;
@@ -543,7 +654,7 @@ async function pool(){const v=$('#srcPool').value;if(v==='cur')return CUR;const 
 /* ====================== idea reels ====================== */
 let R=store.get('sv.reels',null)||{src:CUR[0],pat:PATTERNS[0],aud:AUD[0],tw:TWIST[0],lock:{}};
 const saveR=()=>store.set('sv.reels',R);
-function drawReels(){const cell=(k,t,v,d)=>'<div class="reel'+(R.lock[k]?' lock':'')+'"><div class="k">'+t+'</div><div class="v">'+esc(v)+'</div><div class="d">'+esc(d||'')+'</div><div class="ctl"><button class="lk" data-lock="'+k+'">'+(R.lock[k]?'🔒 Locked':'Lock')+'</button><button data-one="'+k+'">↻</button></div></div>';
+function drawReels(){const cell=(k,t,v,d)=>'<div class="reel'+(R.lock[k]?' lock':'')+'"><div class="k">'+t+'</div><div class="v">'+esc(v)+'</div><div class="d">'+esc(d||'')+'</div><div class="ctl"><button class="lk" data-lock="'+k+'">'+(R.lock[k]?'Locked':'Lock')+'</button><button data-one="'+k+'" aria-label="Spin '+t+' again">Spin</button></div></div>';
   $('#reels').innerHTML=cell('src','Data',R.src.name,R.src.short)+cell('pat','Tool',R.pat.name,'')+cell('aud','For',R.aud,'')+cell('tw','Twist',R.tw,'')}
 async function spinOne(k){if(k==='src'){try{R.src=rnd(await pool())}catch(e){toast('Could not load the API list: '+e.message)}}if(k==='pat')R.pat=rnd(PATTERNS);if(k==='aud')R.aud=rnd(AUD);if(k==='tw')R.tw=rnd(TWIST)}
 $('#reels').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.lock){R.lock[b.dataset.lock]=!R.lock[b.dataset.lock]}else if(b.dataset.one){await spinOne(b.dataset.one);R.idea=makeIdea()}saveR();drawReels();drawIdea()};
@@ -560,11 +671,11 @@ function drawIdea(){const I=R.idea;if(!I){$('#ideaOut').innerHTML='';return}
   '<div id="taken"></div><div class="row" style="margin-top:10px"><button class="btn ghost sm" id="iTaken">Is it taken?</button><button class="btn sm" id="iBuild">Build it</button><button class="btn ghost sm" id="iSave">'+(ideas.some(x=>x.title===I.title&&x.pitch===I.pitch)?'Saved ✓':'Save idea')+'</button></div></div>'}
 $('#ideaOut').addEventListener('click',async e=>{const t=e.target,I=R.idea;if(!I)return;
   if(t.id==='iSave'){if(!ideas.some(x=>x.title===I.title&&x.pitch===I.pitch)){ideas.unshift(Object.assign({},I,{status:'Idea',notes:'',savedAt:new Date().toISOString()}));saveIdeas()}t.textContent='Saved ✓'}
-  if(t.id==='iBuild')startBuildFromIdea(I);
+  if(t.id==='iBuild')startBuildFromIdea(I);if(t.id==='iGap')moatCheck(I,t);if(t.id==='iSharper'){I.pitch=I._sharper;saveR();drawIdea();toast('Pitch updated')}
   if(t.id==='iTaken'){t.disabled=true;$('#taken').innerHTML='<div class="small"><span class="spin"></span> Searching GitHub…</div>';
     try{const term=I.src.name.replace(/\(.*?\)/g,'').split(/\s+/).slice(0,2).join(' ');const q='"'+term+'" '+PATTERNS.find(p=>p.id===I.pat).kw+' in:name,description,readme';
-      const j=await gh('/search/repositories?q='+encodeURIComponent(q)+'&per_page=3&sort=stars');const n=j.total_count;const cls=n<=2?'fresh':n<=15?'some':'crowded';
-      $('#taken').innerHTML='<span class="verdict '+cls+'">'+(cls==='fresh'?'Fresh':cls==='some'?'A few exist':'Crowded')+' — '+fmtN(n)+' similar repo'+(n===1?'':'s')+'</span>'+(j.items.length?'<ul>'+j.items.map(r=>'<li><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.full_name)+'</a> ★'+fmtN(r.stargazers_count)+'</li>').join('')+'</ul>':'')+'<div class="small" style="color:#7a6c55">Searched: '+esc(q)+'</div>'}
+      const j=await gh('/search/repositories?q='+encodeURIComponent(q)+'&per_page=8&sort=stars');I._sim=(j.items||[]).map(r=>({n:r.full_name,d:(r.description||'').slice(0,160),s:r.stargazers_count,u:(r.pushed_at||'').slice(0,10)}));I._simN=j.total_count;const n=j.total_count;const cls=n<=2?'fresh':n<=15?'some':'crowded';
+      $('#taken').innerHTML='<span class="verdict '+cls+'">'+(cls==='fresh'?'Fresh':cls==='some'?'A few exist':'Crowded')+': '+fmtN(n)+' similar repo'+(n===1?'':'s')+'</span>'+(j.items.length?'<ul>'+j.items.slice(0,3).map(r=>'<li><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.full_name)+'</a> ★'+fmtN(r.stargazers_count)+'</li>').join('')+'</ul>':'')+'<div class="small">Searched: '+esc(q)+'</div><div class="row" style="margin-top:8px"><button class="btn sm" id="iGap">Find the gap with AI</button></div><div class="aicost">'+esc(aiEstText(3000,500))+'</div><div id="gapOut"></div>'}
     catch(err){$('#taken').innerHTML='<div class="small">'+esc(err.message)+'</div>'}t.disabled=false}});
 /* source browser */
 async function drawSources(){let list;try{list=await pool()}catch(e){$('#srcList').innerHTML='<div class="note bad small">Could not load the list.</div>';return}
@@ -598,7 +709,7 @@ async function partsSearch(reset){const q=$('#pQ').value.trim();if(!q&&!pPreset)
   catch(e){$('#pOut').innerHTML='<div class="note bad small">'+esc(e.message)+'</div>'}}
 function drawParts(total){const lf=$('#pLic').value;const vis=pItems.filter(r=>lf==='all'||(lf==='any'?!!(r.license&&r.license.spdx_id):licOf(r).c==='ok'));
   if(!pItems.length){$('#pOut').innerHTML='<div class="note small">Nothing found. Try fewer words, lower stars or "Any time".</div>';return}
-  $('#pOut').innerHTML='<p class="small muted">'+(typeof total==='number'?fmtN(total)+' on GitHub · ':'')+vis.length+' shown with this license filter</p>'+vis.map(r=>{const L=licOf(r);return '<div class="part" data-full="'+esc(r.full_name)+'" role="button" tabindex="0"><span class="stars">★ '+fmtN(r.stargazers_count)+'</span><div class="nm">'+esc(r.full_name)+'</div><div class="ds">'+esc((r.description||'').slice(0,180))+'</div><div class="meta"><span class="lic '+L.c+'">'+esc(L.t)+'</span><span>'+esc(r.language||'')+'</span><span>updated '+ago(r.pushed_at)+'</span>'+(r.homepage?'<span>has demo</span>':'')+(r.is_template?'<span>template</span>':'')+'</div></div>'}).join('')}
+  $('#pOut').innerHTML='<p class="small muted">'+(typeof total==='number'?fmtN(total)+' on GitHub · ':'')+vis.length+' shown with this license filter</p><div class="list">'+vis.map(r=>{const L=licOf(r);return '<div class="part" data-full="'+esc(r.full_name)+'" role="button" tabindex="0"><span class="stars">★ '+fmtN(r.stargazers_count)+'</span><div class="nm">'+esc(r.full_name)+'</div><div class="ds">'+esc((r.description||'').slice(0,180))+'</div><div class="meta"><span class="lic '+L.c+'">'+esc(L.t)+'</span><span>'+esc(r.language||'')+'</span><span>updated '+ago(r.pushed_at)+'</span>'+(r.homepage?'<span>has demo</span>':'')+(r.is_template?'<span>template</span>':'')+'</div></div>'}).join('')+'</div>'}
 $('#pOut').addEventListener('click',e=>{const p=e.target.closest('.part');if(p)openPart(pItems.find(r=>r.full_name===p.dataset.full)||parts.find(r=>r.full_name===p.dataset.full))});
 
 /* part detail */
@@ -618,12 +729,14 @@ async function analyze(r){const full=r.full_name,br=r.default_branch;const out={
   try{await gh('/repos/'+full+'/branches/gh-pages');Object.assign(out,{ok:true,branch:'gh-pages',path:'/',why:'It has a ready-built gh-pages branch, which can be published as-is.'});return out}catch(e){}
   out.why=pkg?'No ready-to-host page. It\'s a Node project that needs to be built on a computer first.':/^(Python|Go|Rust|Java|C#|C\+\+|C|PHP|Ruby)$/.test(r.language||'')?'It\'s a '+r.language+' program, not a web page. GitHub Pages can\'t run it, but a robot (GitHub Actions) sometimes can.':'No index.html found, so there\'s nothing to publish as a web page.';return out}
 async function openPart(r){if(!r)return;curPart=r;openSheet(r.full_name);const L=licOf(r);
-  $('#shBody').innerHTML='<div class="part" style="cursor:default"><span class="stars">★ '+fmtN(r.stargazers_count)+'</span><div class="nm">'+esc(r.full_name)+'</div><div class="ds">'+esc(r.description||'')+'</div><div class="meta"><span class="lic '+L.c+'">'+esc(L.t)+'</span><span>'+esc(r.language||'')+'</span><span>updated '+ago(r.pushed_at)+'</span><span>'+fmtN(r.forks_count)+' copies</span></div></div>'+
+  $('#shBody').innerHTML='<div class="part solo"><span class="stars">★ '+fmtN(r.stargazers_count)+'</span><div class="nm">'+esc(r.full_name)+'</div><div class="ds">'+esc(r.description||'')+'</div><div class="meta"><span class="lic '+L.c+'">'+esc(L.t)+'</span><span>'+esc(r.language||'')+'</span><span>updated '+ago(r.pushed_at)+'</span><span>'+fmtN(r.forks_count)+' copies</span></div></div>'+
   (L.c==='none'?'<div class="note bad small"><b>No license.</b> By default nobody else may copy or republish this code. Look at it for ideas, or ask the author to add a license.</div>':L.c==='copy'?'<div class="note warn small"><b>'+esc(L.t)+'.</b> You can copy and change it, but your version must stay public under the same license with credit to the author.</div>':'<div class="note ok small"><b>'+esc(L.t)+'.</b> You may copy, change and even sell it. Keep their LICENSE file in your copy (copying does this automatically).</div>')+
   '<div class="row" style="margin:8px 0">'+(r.homepage?'<a class="btn ghost sm" href="'+esc(r.homepage)+'" target="_blank" rel="noopener">Live demo ↗</a>':'')+'<a class="btn ghost sm" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">Code ↗</a><a class="btn ghost sm" href="https://github.dev/'+esc(r.full_name)+'" target="_blank" rel="noopener">Edit in browser ↗</a><a class="btn ghost sm" href="https://github.com/'+esc(r.full_name)+'/archive/refs/heads/'+esc(r.default_branch)+'.zip">ZIP</a><button class="btn ghost sm" id="ptSave">'+(parts.some(p=>p.full_name===r.full_name)?'Saved ✓':'Save part')+'</button><button class="btn ghost sm" id="ptRemix">Spin ideas with it</button></div>'+
   '<h2>Can it be published free?</h2><div id="ptAn"><div class="small"><span class="spin"></span> Checking its files…</div></div><div id="ptPub"></div>'+
+  '<h2>X-ray</h2><div id="ptXr"><p class="small muted">Waiting for the file check…</p></div>'+
+  '<h2>Change it by talking</h2><div id="ptRx"><p class="small muted">Waiting for the file check…</p></div>'+
   '<h2>Read me</h2><div id="ptRd"><div class="small"><span class="spin"></span> Loading…</div></div>';
-  analyze(r).then(a=>{if(curPart!==r)return;r._an=a;$('#ptAn').innerHTML='<div class="note '+(a.ok?'ok':'warn')+' small">'+(a.ok?'✓ ':'✗ ')+esc(a.why)+(a.live?' <a href="'+esc(a.live)+'" target="_blank" rel="noopener">Their live site ↗</a>':'')+'</div>'+(a.ok&&L.c!=='none'?'<button class="btn" id="ptCopy" style="width:100%">Copy to my GitHub + publish</button><p class="small muted">Goes to <b>'+esc(S.copy||'your account')+'</b> (change in Setup). '+(r.is_template?'It\'s a template, so you get a clean copy that is yours.':'Makes a linked copy (a "fork") that keeps their credit.')+'</p>':'')+'<ul class="steps" id="ptSteps"></ul>'}).catch(e=>{$('#ptAn').innerHTML='<div class="note bad small">'+esc(e.message)+'</div>'});
+  analyze(r).then(a=>{if(curPart!==r)return;r._an=a;$('#ptAn').innerHTML='<div class="note '+(a.ok?'ok':'warn')+' small">'+(a.ok?'Yes. ':'No. ')+esc(a.why)+(a.live?' <a href="'+esc(a.live)+'" target="_blank" rel="noopener">Their live site ↗</a>':'')+'</div>'+(a.ok&&L.c!=='none'?'<button class="btn" id="ptCopy" style="width:100%">Copy to my GitHub and publish</button><p class="small muted">Goes to <b>'+esc(S.copy||'your account')+'</b> (change in Setup). '+(r.is_template?'It\'s a template, so you get a clean copy that is yours.':'Makes a linked copy (a "fork") that keeps their credit.')+'</p>':'')+'<ul class="steps" id="ptSteps"></ul>';xrayPart(r,a);remixPart(r,a)}).catch(e=>{$('#ptAn').innerHTML='<div class="note bad small">'+esc(e.message)+'</div>'});
   gh('/repos/'+r.full_name+'/readme',{accept:'application/vnd.github.html'}).then(html=>{if(curPart!==r)return;const f=document.createElement('iframe');f.className='readme';f.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');f.title='Read me';
     f.srcdoc='<base href="https://github.com/'+esc(r.full_name)+'/blob/'+esc(r.default_branch)+'/" target="_blank"><style>body{font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;padding:12px;color:#1f2328}img{max-width:100%}pre{overflow:auto;background:#f6f8fa;padding:8px}</style>'+html;$('#ptRd').innerHTML='';$('#ptRd').appendChild(f)}).catch(()=>{if(curPart===r)$('#ptRd').innerHTML='<p class="small muted">No read-me file.</p>'})}
 $('#shBody').addEventListener('click',async e=>{const t=e.target;if(!curPart)return;const r=curPart;
@@ -631,13 +744,14 @@ $('#shBody').addEventListener('click',async e=>{const t=e.target;if(!curPart)ret
   if(t.id==='ptRemix'){R.src={name:r.name,short:(r.description||r.name).slice(0,90),url:'',path:'',cat:'GitHub',doc:r.html_url};R.lock.src=true;R.idea=makeIdea();saveR();drawReels();drawIdea();$('#sheet').hidden=true;document.body.style.overflow='';go('ideas')}
   if(t.id==='ptCopy'){if(needToken())return;t.disabled=true;await copyAndPublish(r,r._an,$('#ptSteps'));t.disabled=false}});
 function stepper(ul){ul.innerHTML='';return (txt)=>{const li=document.createElement('li');li.className='run';li.innerHTML=txt;ul.appendChild(li);return {done(h){li.className='done';if(h)li.innerHTML=h},err(m){li.className='err';li.innerHTML=txt+' — '+esc(m)}}}}
-async function copyAndPublish(r,a,ul){const step=stepper(ul);const owner=S.copy||ME.login;let nr,s;
+async function copyAndPublish(r,a,ul,patch){const step=stepper(ul);const owner=S.copy||ME.login;let nr,s;
   try{s=step('Making your copy in <b>'+esc(owner)+'</b>…');
     if(r.is_template)nr=await gh('/repos/'+r.full_name+'/generate',{method:'POST',body:{owner,name:r.name,include_all_branches:a.branch!==r.default_branch}});
     else nr=await gh('/repos/'+r.full_name+'/forks',{method:'POST',body:Object.assign({default_branch_only:false},owner!==ME.login?{organization:owner}:{})});
     const ok=await waitFor(async()=>{await gh('/repos/'+nr.full_name+'/branches/'+encodeURIComponent(a.branch));return true},20,3000);
     if(!ok)throw new Error('GitHub is still copying it. Try "Publish" again from Mine in a minute.');
     s.done('Copied to <a href="'+esc(nr.html_url)+'" target="_blank" rel="noopener">'+esc(nr.full_name)+'</a>');
+    if(patch){s=step('Saving your changes…');for(const [p,c] of patch.files)await putFile(nr.owner.login,nr.name,p,c,'Remix with Salvage: '+patch.summary,a.branch);s.done('Saved '+patch.files.length+' changed file'+(patch.files.length===1?'':'s'))}
     await publishExisting(nr.owner.login,nr.name,a.branch,a.path,step,true)}
   catch(err){(s||step('Copy')).err(err.message)}}
 async function publishExisting(owner,name,branch,path,step,isCopy){const s=step('Turning on GitHub Pages…');
@@ -702,7 +816,7 @@ async function fetchFields(){const msg=$('#bFetchMsg');msg.innerHTML='<span clas
     B.titleField=K.find(k=>/(^|\.)(title|name|headline|label|place|full_name|common_name|display_name)$/i.test(k))||K.find(k=>typeof sample(k)==='string')||K[0];
     B.linkField=K.find(k=>/^https?:\/\//.test(String(sample(k)||''))&&!/\.(jpe?g|png|gif|webp)(\?|$)/i.test(String(sample(k))))||'';
     B.imageField=K.find(k=>/\.(jpe?g|png|gif|webp)(\?|$)/i.test(String(sample(k)||''))||(/(image|thumb|photo|img|picture)/i.test(k)&&/^https?:/.test(String(sample(k)||''))))||'';
-    let shown=0;B.fields=K.map(k=>{const v=sample(k);const show=k!==B.titleField&&k!==B.linkField&&k!==B.imageField&&v!=null&&String(v).length<200&&!/(^|\.)(id|_id|uuid|guid|type|ids|code|tz|tsunami|sig|net|nst|dmin|rms|gap|magType)$/i.test(k)&&shown++<6;return {key:k,label:nice(k),show}});
+    let shown=0;const hint=WISHHINT.map(h=>String(h).toLowerCase().replace(/[^a-z0-9]/g,'')).filter(h=>h.length>2);WISHHINT=[];const hm=k=>{const kk=k.toLowerCase().replace(/[^a-z0-9]/g,'');return hint.some(h=>kk.endsWith(h))};const useH=hint.length&&K.some(hm);B.fields=K.map(k=>{const v=sample(k);if(useH&&hm(k))return {key:k,label:nice(k),show:k!==B.titleField};const show=!useH&&k!==B.titleField&&k!==B.linkField&&k!==B.imageField&&v!=null&&String(v).length<200&&!/(^|\.)(id|_id|uuid|guid|type|ids|code|tz|tsunami|sig|net|nst|dmin|rms|gap|magType)$/i.test(k)&&shown++<6;return {key:k,label:nice(k),show}});
     if(!B.title)B.title=a.path?nice(a.path)+' viewer':'Data viewer';saveB();drawBuild();$('#bFetchMsg').innerHTML='<span style="color:var(--grn)">✓ '+recs.length+'+ records found at <code>'+esc(a.path||'(top level)')+'</code></span>'}
   catch(e){msg.innerHTML='<span style="color:var(--red)">✗ '+esc(e.message)+'.</span> If it works in your browser\'s address bar but fails here, the source blocks browser apps — use the Robot starter instead.'}}
 /* directory CSV */
@@ -749,7 +863,7 @@ $('#bPub').onclick=async()=>{if(!validate()||needToken())return;const owner=$('#
     if(p)toast('Published!')}
   catch(err){(s||step('Publish')).err(err.message)}
   $('#bPub').disabled=false};
-function startBuildFromIdea(I){B.st=I.st;B.title=I.title.replace(/^[^:]+:\s*/,'')+' '+({viewer:'board',robot:'tracker',directory:'directory',tracker:'log',links:'hub'}[I.st]||'');B.sub=I.pitch.slice(0,140);
+function startBuildFromIdea(I){B.st=I.st;B.title=I.wish?I.title:I.title.replace(/^[^:]+:\s*/,'')+' '+({viewer:'board',robot:'tracker',directory:'directory',tracker:'log',links:'hub'}[I.st]||'');B.sub=I.pitch.slice(0,140);
   if(I.src.url&&(I.st==='viewer'||I.st==='robot')){B.url=I.src.url;B.path=I.st==='robot'?(Array.isArray(I.src.path)?'':I.src.path&&!/^(features|results|hits|docs|events|items|response\.docs)$/.test(I.src.path)?I.src.path:''):'';B.fields=[]}
   $('#bRepo').dataset.touched='';$('#bRepo').value=slug(B.title);saveB();drawBuild();go('build');
   if(B.st==='viewer'&&B.url)fetchFields()}
@@ -757,22 +871,301 @@ function startBuildFromIdea(I){B.st=I.st;B.title=I.title.replace(/^[^:]+:\s*/,''
 /* ====================== mine ====================== */
 const ISTAT=['Idea','Building','Live','Dropped'];
 function drawMine(){$('#mIdeas').innerHTML=ideas.length?ideas.map((I,i)=>'<div class="item"><div class="nm">'+esc(I.title)+'</div><div class="small muted">'+esc(I.pitch)+'</div><div class="row" style="margin-top:6px"><select data-ist="'+i+'" style="max-width:150px;min-height:36px">'+ISTAT.map(s=>'<option'+(I.status===s?' selected':'')+'>'+s+'</option>').join('')+'</select><button class="btn ghost sm" data-ib="'+i+'">Build</button><button class="btn ghost sm" data-idel="'+i+'">Delete</button></div><textarea data-inote="'+i+'" placeholder="Notes" style="min-height:54px;margin-top:6px">'+esc(I.notes||'')+'</textarea></div>').join(''):'<p class="small muted">Spin some ideas and save the good ones.</p>';
-  $('#mParts').innerHTML=parts.length?parts.map(r=>'<div class="part" data-full="'+esc(r.full_name)+'" role="button" tabindex="0"><span class="stars">★ '+fmtN(r.stargazers_count)+'</span><div class="nm">'+esc(r.full_name)+'</div><div class="ds">'+esc((r.description||'').slice(0,140))+'</div></div>').join(''):'<p class="small muted">Saved GitHub finds show up here.</p>'}
+  $('#mParts').innerHTML=parts.length?'<div class="list">'+parts.map(r=>'<div class="part" data-full="'+esc(r.full_name)+'" role="button" tabindex="0"><span class="stars">★ '+fmtN(r.stargazers_count)+'</span><div class="nm"><input type="checkbox" data-weld="'+esc(r.full_name)+'"'+(WELD.includes(r.full_name)?' checked':'')+' aria-label="Pick for welding">'+esc(r.full_name)+'</div><div class="ds">'+esc((r.description||'').slice(0,140))+'</div></div>').join('')+'</div>':'<p class="small muted">Saved GitHub finds show up here.</p>';$('#weldHint').hidden=parts.length<2;$('#weldGo').hidden=WELD.length!==2}
 $('#mIdeas').addEventListener('change',e=>{const i=e.target.dataset.ist;if(i!=null){ideas[+i].status=e.target.value;saveIdeas()}});
 $('#mIdeas').addEventListener('input',e=>{const i=e.target.dataset.inote;if(i!=null){ideas[+i].notes=e.target.value;saveIdeas()}});
 $('#mIdeas').addEventListener('click',e=>{const t=e.target;if(t.dataset.idel!=null&&confirm('Delete this idea?')){ideas.splice(+t.dataset.idel,1);saveIdeas();drawMine()}if(t.dataset.ib!=null)startBuildFromIdea(ideas[+t.dataset.ib])});
-$('#mParts').addEventListener('click',e=>{const p=e.target.closest('.part');if(p)openPart(parts.find(r=>r.full_name===p.dataset.full))});
+$('#mParts').addEventListener('click',e=>{if(e.target.dataset.weld){const f=e.target.dataset.weld;WELD=e.target.checked?[...WELD.filter(x=>x!==f),f].slice(-2):WELD.filter(x=>x!==f);drawMine();return}const p=e.target.closest('.part');if(p)openPart(parts.find(r=>r.full_name===p.dataset.full))});
 $('#mLoad').onclick=async()=>{if(needToken())return;$('#mMsg').innerHTML='<span class="spin"></span>';
   try{let list=await gh('/user/repos?per_page=100&sort=updated&affiliation=owner,organization_member');list=list.filter(r=>!r.private);
     $('#mMsg').textContent=list.length+' public repos';
-    $('#mRepos').innerHTML=list.map(r=>{const live=r.has_pages?'https://'+r.owner.login.toLowerCase()+'.github.io/'+r.name+'/':'';return '<div class="item"><div class="nm">'+esc(r.full_name)+(r.fork?' <span class="small muted">(copy)</span>':'')+'</div><div class="small muted">'+esc(r.description||'')+' · updated '+ago(r.pushed_at)+'</div><div class="row" style="margin-top:6px">'+(live?'<a class="btn sm" href="'+esc(live)+'" target="_blank" rel="noopener">Open site</a>':'<button class="btn ghost sm" data-pg="'+esc(r.full_name)+'" data-br="'+esc(r.default_branch)+'">Turn on Pages</button>')+'<a class="btn ghost sm" href="https://github.dev/'+esc(r.full_name)+'" target="_blank" rel="noopener">Edit</a><a class="btn ghost sm" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">Code</a><a class="btn ghost sm" href="'+esc(r.html_url)+'/actions" target="_blank" rel="noopener">Robots</a></div><ul class="steps" data-ps="'+esc(r.full_name)+'"></ul></div>'}).join('')}
+    $('#mRepos').innerHTML=list.map(r=>{const live=r.has_pages?'https://'+r.owner.login.toLowerCase()+'.github.io/'+r.name+'/':'';return '<div class="item"><div class="nm">'+esc(r.full_name)+(r.fork?' <span class="small muted">(copy)</span>':'')+'</div><div class="small muted">'+esc(r.description||'')+' · updated '+ago(r.pushed_at)+'</div><div class="row" style="margin-top:6px">'+(live?'<a class="btn sm" href="'+esc(live)+'" target="_blank" rel="noopener">Open site</a>':'<button class="btn ghost sm" data-pg="'+esc(r.full_name)+'" data-br="'+esc(r.default_branch)+'">Turn on Pages</button>')+'<button class="btn ghost sm" data-talk="'+esc(r.full_name)+'" data-br="'+esc(r.default_branch)+'">Change by talking</button><a class="btn ghost sm" href="https://github.dev/'+esc(r.full_name)+'" target="_blank" rel="noopener">Edit code</a><a class="btn ghost sm" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">Code</a><a class="btn ghost sm" href="'+esc(r.html_url)+'/actions" target="_blank" rel="noopener">Robots</a></div><ul class="steps" data-ps="'+esc(r.full_name)+'"></ul></div>'}).join('')}
   catch(e){$('#mMsg').textContent=e.message}};
-$('#mRepos').addEventListener('click',async e=>{const t=e.target;if(t.dataset.pg){const [o,n]=t.dataset.pg.split('/');t.disabled=true;await publishExisting(o,n,t.dataset.br,'/',stepper($('[data-ps="'+t.dataset.pg+'"]')),false)}});
+$('#mRepos').addEventListener('click',async e=>{const t=e.target;if(t.dataset.talk){openMineRemix(t.dataset.talk,t.dataset.br);return}if(t.dataset.pg){const [o,n]=t.dataset.pg.split('/');t.disabled=true;await publishExisting(o,n,t.dataset.br,'/',stepper($('[data-ps="'+t.dataset.pg+'"]')),false)}});
 $('#bkOut').onclick=()=>dl('salvage-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'salvage',v:1,ideas,parts,build:B},null,1),'application/json');
 $('#bkIn').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j.app!=='salvage')throw 0;ideas=j.ideas||[];parts=j.parts||[];if(j.build)B=j.build;saveIdeas();saveParts();saveB();drawMine();drawBuild();toast('Restored')}catch(_){toast('Not a Salvage backup')}e.target.value=''};
 
+/* ====================== AI layer (the person's own OpenRouter key) ======================
+   Everything here is optional. No key: Salvage works as before, and AI buttons
+   point to Setup. Answers are cached on the device, spend is capped per month. */
+const AI=Object.assign({key:'',model:'',code:'',cap:5},store.get('sv.ai',{}));
+const saveAI=()=>store.set('sv.ai',AI);
+const monthKey=()=>new Date().toISOString().slice(0,7);
+let SPEND=store.get('sv.spend',null);if(!SPEND||SPEND.m!==monthKey())SPEND={m:monthKey(),usd:0,calls:0,hits:0};
+const saveSpend=()=>store.set('sv.spend',SPEND);
+let MODELS=(store.get('sv.models',null)||{}).list||[];
+let WISHHINT=[],WELD=[];
+const PREF_FAST=['google/gemini-2.5-flash','openai/gpt-5-mini','google/gemini-2.0-flash-001','openai/gpt-4.1-mini','deepseek/deepseek-chat-v3.1','deepseek/deepseek-chat'];
+const PREF_CODE=['openai/gpt-5','google/gemini-2.5-pro','anthropic/claude-sonnet-4.5','openai/gpt-4.1','google/gemini-2.5-flash'];
+const pickModel=(pref,cur)=>{if(cur&&(!MODELS.length||MODELS.some(m=>m.id===cur)))return cur;for(const p of pref)if(!MODELS.length||MODELS.some(m=>m.id===p))return p;return MODELS[0]?MODELS[0].id:pref[0]};
+const modelOf=code=>code?(AI.code=pickModel(PREF_CODE,AI.code)):(AI.model=pickModel(PREF_FAST,AI.model));
+const priceOf=id=>{const m=MODELS.find(x=>x.id===id);return m?{i:+m.pi||0,o:+m.po||0}:null};
+function aiEst(chars,outTok,code){const p=priceOf(modelOf(code));if(!p)return null;return chars/3.5*p.i+outTok*p.o}
+function money(v){if(v==null)return '';if(v===0)return '$0';if(v<0.001)return 'under $0.001';if(v<0.01)return '$'+v.toFixed(4);if(v<1)return '$'+v.toFixed(3);return '$'+v.toFixed(2)}
+function aiEstText(chars,outTok,code){if(!AI.key)return 'Uses your OpenRouter key. Add it in Setup.';const e=aiEst(chars,outTok,code);const m=modelOf(code);return 'About '+(e==null?'a fraction of a cent':money(e))+' with '+m.split('/').pop()+'.'}
+async function loadModels(force){const c=store.get('sv.models',null);if(!force&&c&&Date.now()-c.at<864e5&&c.list.length){MODELS=c.list;return MODELS}
+  const j=await (await fetch('https://openrouter.ai/api/v1/models')).json();
+  MODELS=(j.data||[]).filter(m=>(m.context_length||0)>=60000&&(!m.architecture||!m.architecture.output_modalities||m.architecture.output_modalities.includes('text'))&&m.pricing&&+m.pricing.prompt>=0)
+    .map(m=>({id:m.id,n:m.name||m.id,pi:+m.pricing.prompt,po:+m.pricing.completion,ctx:m.context_length})).sort((a,b)=>a.n.localeCompare(b.n));
+  store.set('sv.models',{at:Date.now(),list:MODELS});return MODELS}
+async function hashStr(s){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return u8b64(new Uint8Array(d)).slice(0,24)}
+function cacheGet(h){const c=store.get('sv.aic',{});return c[h]?c[h].a:null}
+function cachePut(h,a){let c=store.get('sv.aic',{});c[h]={t:Date.now(),a};let keys=Object.keys(c).sort((x,y)=>c[x].t-c[y].t);while(keys.length>60){delete c[keys.shift()]}
+  while(!store.set('sv.aic',c)&&keys.length){delete c[keys.shift()]}}
+function parseJSON(txt){let t=String(txt||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('The AI answer was not in the expected shape. Try again or pick another model in Setup.');
+  try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error('The AI answer was cut off or not readable. Try again, or pick a stronger model in Setup.')}}
+function needKey(){if(AI.key)return false;toast('Add your OpenRouter key in Setup first');go('setup');setTimeout(()=>$('#aiKey').focus(),300);return true}
+async function ai(opt){if(!AI.key)throw new Error('Add your OpenRouter key in Setup to use this.');
+  if(SPEND.m!==monthKey())SPEND={m:monthKey(),usd:0,calls:0,hits:0};
+  const model=modelOf(!!opt.code);const msgs=[{role:'system',content:opt.system},...(opt.history||[]),{role:'user',content:opt.user}];
+  const h=await hashStr(model+'\u0000'+JSON.stringify(msgs));
+  if(!opt.fresh){const hit=cacheGet(h);if(hit!=null){SPEND.hits++;saveSpend();drawSpend();return {data:opt.json===false?hit:parseJSON(hit),raw:hit,cost:0,cached:true,model}}}
+  if(SPEND.usd>=AI.cap)throw new Error('You have reached this month\'s AI cap of $'+AI.cap+'. Raise it in Setup if you want to keep going.');
+  let r,j;
+  try{r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+AI.key,'Content-Type':'application/json','HTTP-Referer':location.origin+location.pathname,'X-Title':'Salvage'},
+    body:JSON.stringify({model,messages:msgs,max_tokens:opt.max||1500,temperature:opt.temp==null?0.4:opt.temp,usage:{include:true},...(opt.json===false?{}:{response_format:{type:'json_object'}})})});
+    j=await r.json().catch(()=>null)}
+  catch(e){throw new Error('Could not reach OpenRouter. Check your connection and try again.')}
+  if(!r.ok||!j||j.error){const st=r.status,m=(j&&j.error&&j.error.message)||'';
+    if(st===401)throw new Error('OpenRouter did not accept the key. Check it in Setup.');
+    if(st===402)throw new Error('Your OpenRouter credit is used up, or the key\'s own limit is reached. Add credit on openrouter.ai.');
+    if(st===429)throw new Error('OpenRouter is busy for this model right now. Wait a minute or pick another model in Setup.');
+    throw new Error('OpenRouter error'+(st?' '+st:'')+(m?': '+m:''))}
+  const ch=j.choices&&j.choices[0];const txt=ch&&ch.message&&ch.message.content||'';
+  const u=j.usage||{};let cost=+u.cost;if(!(cost>=0)){const p=priceOf(model);cost=p?(u.prompt_tokens||0)*p.i+(u.completion_tokens||0)*p.o:0}
+  SPEND.usd+=cost;SPEND.calls++;saveSpend();drawSpend();
+  if(!txt)throw new Error('The AI sent back an empty answer. Try again.');
+  if(ch.finish_reason==='length'&&opt.json!==false&&!/\}\s*$/.test(txt.trim().replace(/```\s*$/,'')))throw new Error('The answer was too long and got cut off. Try a smaller change, or a model with longer answers.');
+  const data=opt.json===false?txt:parseJSON(txt);cachePut(h,txt);return {data,raw:txt,cost,cached:false,model}}
+const costLine=res=>'<div class="small" style="margin-top:8px">'+(res.cached?'Reused a saved answer, no charge.':'Cost '+money(res.cost)+' on '+esc(res.model.split('/').pop())+'.')+'</div>';
+const busy=(el,txt)=>{el.innerHTML='<div class="note small"><span class="spin"></span> '+esc(txt)+'</div>'};
+const errBox=(el,e)=>{el.innerHTML='<div class="note bad small">'+esc(e.message||String(e))+'</div>'};
+
+/* ---- Setup panel ---- */
+function drawSpend(){const pct=Math.min(100,SPEND.usd/(AI.cap||1)*100);$('#aiBar').style.width=pct.toFixed(1)+'%';
+  $('#aiSpend').textContent='This month: '+money(SPEND.usd)+' of your $'+AI.cap+' cap, '+SPEND.calls+' request'+(SPEND.calls===1?'':'s')+', '+SPEND.hits+' answer'+(SPEND.hits===1?'':'s')+' reused for free.'}
+function modelOpts(cur){if(!MODELS.length)return '<option>'+esc(cur)+'</option>';const per=v=>v*1e6<0.005?'free':'$'+(v*1e6).toFixed(2);
+  return MODELS.map(m=>'<option value="'+esc(m.id)+'"'+(m.id===cur?' selected':'')+'>'+esc(m.n)+' ('+per(m.pi)+' in / '+per(m.po)+' out per million)</option>').join('')}
+function drawAI(){$('#aiKey').value='';$('#aiKey').placeholder=AI.key?'Saved: sk-or-…'+AI.key.slice(-4):'sk-or-…';$('#aiForget').hidden=!AI.key;$('#aiCap').value=AI.cap;
+  modelOf(false);modelOf(true);$('#aiModel').innerHTML=modelOpts(AI.model);$('#aiCodeModel').innerHTML=modelOpts(AI.code);
+  $('#aiModelNote').textContent=MODELS.length?'The everyday model writes plans and verdicts. The code model rewrites apps, so a stronger one makes fewer mistakes.':'Loading the model list from OpenRouter…';
+  drawSpend();$('#wishCost').textContent=aiEstText(4500,700)}
+$('#aiSave').onclick=()=>{const k=$('#aiKey').value.trim();if(!/^sk-or-/.test(k)){toast('That doesn\'t look like an OpenRouter key (it starts with sk-or-)');return}AI.key=k;saveAI();drawAI();$('#aiMsg').textContent='Key saved on this device.';$('#aiTest').click()};
+$('#aiForget').onclick=()=>{AI.key='';saveAI();drawAI();$('#aiMsg').textContent='Key removed from this device.'};
+$('#aiTest').onclick=async()=>{if(!AI.key){toast('Save a key first');return}$('#aiMsg').innerHTML='<span class="spin"></span> Checking with OpenRouter…';
+  try{const r=await fetch('https://openrouter.ai/api/v1/key',{headers:{Authorization:'Bearer '+AI.key}});const j=await r.json();if(!r.ok)throw new Error(r.status===401?'OpenRouter did not accept this key.':(j.error&&j.error.message)||('Error '+r.status));
+    const d=j.data||{};$('#aiMsg').textContent='The key works. OpenRouter says it has spent '+money(+d.usage||0)+(d.limit!=null?' of its $'+d.limit+' limit':' and has no limit of its own')+'.'}
+  catch(e){$('#aiMsg').textContent=e.message}};
+$('#aiModel').onchange=e=>{AI.model=e.target.value;saveAI();drawAI()};$('#aiCodeModel').onchange=e=>{AI.code=e.target.value;saveAI();drawAI()};
+$('#aiCap').onchange=e=>{const v=+e.target.value;if(v>0){AI.cap=v;saveAI();drawSpend()}};
+$('#aiClear').onclick=()=>{store.del('sv.aic');toast('Saved answers cleared')};
+loadModels().then(drawAI).catch(()=>{$('#aiModelNote').textContent='Could not load the model list from OpenRouter. The defaults still work.'});
+
+/* ====================== WISH: a sentence becomes a plan + parts ====================== */
+const WISH_EX=['A page that shows the newest food recalls, worst first','Chart a crypto price every hour and keep the history','A map of wildlife sightings near my town','Every new business registered in my town, searchable','A countdown to the next big earthquake-free streak','Flashcards for learning Spanish verbs'];
+function drawWishEx(){$('#wishEx').innerHTML=WISH_EX.map((w,i)=>'<button data-wx="'+i+'">'+esc(w)+'</button>').join('')}
+$('#wishEx').onclick=e=>{const b=e.target.closest('[data-wx]');if(b){$('#wishIn').value=WISH_EX[+b.dataset.wx];$('#wishIn').focus()}};
+const WISH_SYS=()=>'You plan small, free, single-page web tools for someone with no coding background. They publish on GitHub Pages with an app called Salvage, which has five starters:\n'+
+ '- viewer: shows a live list of records from a keyless JSON web address that works in a browser (search, sort, favorites, CSV export).\n- robot: a free GitHub Actions robot reads one JSON address on a schedule and charts one value over time. Works even when the source blocks browsers.\n- directory: a searchable list from pasted CSV.\n- tracker: a personal logbook with custom fields, saved on the phone.\n- links: a one-page link hub for a person or small business.\n'+
+ 'Known free sources that work in a browser (name | address | dot path to the records or value):\n'+CUR.map(s=>s.name+' | '+s.url+' | '+(s.path||'(top level)')).join('\n')+'\n'+
+ 'Reply with JSON only:\n{"title":"2 to 5 words","pitch":"one plain sentence","starter":"viewer|robot|directory|tracker|links","source":{"name":"","url":"","path":"","why":""} or null,"fields_hint":["record fields worth showing"],"queries":["three short GitHub search phrases, 1 to 4 words each, no qualifiers"],"twist":"one specific feature that would make it stand out","watch_out":"one honest limit or risk"}\n'+
+ 'Rules: prefer a source from the known list. Only give another source if you are confident it is a real, free, keyless JSON address that allows browser requests; otherwise use the robot starter or null. Never invent addresses. Keep everything in plain English.';
+let WISH=null;
+$('#wishGo').onclick=async()=>{const w=$('#wishIn').value.trim();if(w.length<8){toast('Describe the tool in a sentence');return}if(needKey())return;
+  const out=$('#wishOut'),btn=$('#wishGo');btn.disabled=true;busy(out,'Planning it…');
+  try{const res=await ai({system:WISH_SYS(),user:'The tool I wish existed: '+w,max:900});const P=res.data;P.wish=w;P.starter=STARTERS[P.starter]?P.starter:'viewer';P.queries=(Array.isArray(P.queries)?P.queries:[]).filter(Boolean).slice(0,3);
+    WISH={P,res,src:null,cands:[],pick:null};drawWish();
+    const jobs=[];if(P.source&&/^https:\/\//.test(P.source.url||''))jobs.push(testWishSource(P));jobs.push(searchWishParts(P));await Promise.all(jobs);drawWish();
+    if(WISH.cands.length)await pickWishPart(P);drawWish()}
+  catch(e){errBox(out,e)}btn.disabled=false};
+async function testWishSource(P){const s=P.source;try{const r=await fetch(s.url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();const v=getP(j,s.path);
+    if(Array.isArray(v))WISH.src={ok:true,msg:'Works in a browser: '+fmtN(v.length)+' record'+(v.length===1?'':'s')+' right now.'};else if(v!==undefined&&v!==null)WISH.src={ok:true,msg:'Works in a browser. Value right now: '+JSON.stringify(v).slice(0,60)};
+    else{const arrs=findArrays(j,'');WISH.src=arrs.length?{ok:true,msg:'Works in a browser ('+fmtN(arrs[0].len)+' records).'}:{ok:false,msg:'The address answers, but not with the expected data.'}}}
+  catch(e){WISH.src={ok:false,msg:'Your browser could not read it ('+e.message+'). The robot starter can still read it from GitHub\'s servers if the address is real.'}}}
+async function searchWishParts(P){const seen=new Map();
+  for(const q of P.queries){try{const j=await gh('/search/repositories?q='+encodeURIComponent(q+' archived:false')+'&per_page=6&sort=stars');(j.items||[]).forEach(r=>{if(!seen.has(r.full_name))seen.set(r.full_name,r)})}catch(e){if(e.status===403)break}}
+  WISH.cands=[...seen.values()].sort((a,b)=>b.stargazers_count-a.stargazers_count).slice(0,10)}
+async function pickWishPart(P){try{const list=WISH.cands.map(r=>r.full_name+' | ★'+r.stargazers_count+' | '+(r.language||'?')+' | '+(r.license&&r.license.spdx_id||'no license')+' | '+(r.homepage?'has demo':'')+' | '+(r.description||'').slice(0,150)).join('\n');
+    const res=await ai({system:'You pick open-source GitHub projects that a non-coder could copy and publish as a static web page to get the tool they wish for. Prefer plain HTML/JavaScript projects with a permissive license and a live demo. Reply with JSON only: {"best":"owner/name or none","covers":"rough percent of the wish it already does, like 60%","why":"one sentence","missing":"what they would still have to change"}',user:'Wish: '+P.wish+'\nCandidates (name | stars | language | license | demo | description):\n'+list,max:400});
+    WISH.pick=res.data;WISH.pickCost=res}catch(e){WISH.pick={err:e.message}}}
+function drawWish(){if(!WISH){$('#wishOut').innerHTML='';return}const P=WISH.P,s=P.source;
+  let h='<div class="tag"><div class="nm">'+esc(P.title||'Your tool')+'</div><div class="pitch">'+esc(P.pitch||'')+'</div>'+
+   '<div class="lbl">Build it with</div><p style="margin:2px 0">The '+esc(STARTERS[P.starter].name.toLowerCase())+' starter. '+esc(STARTERS[P.starter].d)+'</p>'+
+   (s&&s.url?'<div class="lbl">Data</div><p style="margin:2px 0"><b>'+esc(s.name||'Source')+'</b>. '+esc(s.why||'')+'</p>'+(WISH.src?'<span class="verdict '+(WISH.src.ok?'fresh':'crowded')+'">'+esc(WISH.src.msg)+'</span>':'<div class="small"><span class="spin"></span> Testing the address…</div>'):'')+
+   (P.twist?'<div class="lbl">Make it stand out</div><p style="margin:2px 0">'+esc(P.twist)+'</p>':'')+
+   (P.watch_out?'<div class="lbl">Watch out</div><p style="margin:2px 0">'+esc(P.watch_out)+'</p>':'')+
+   '<div class="row" style="margin-top:12px"><button class="btn sm" id="wBuild">Build it fresh</button><button class="btn ghost sm" id="wSave">'+(ideas.some(x=>x.wish&&x.title===P.title)?'Saved':'Save idea')+'</button></div>'+costLine(WISH.res)+'</div>';
+  h+='<h2>Parts that already do some of it</h2>';
+  if(!WISH.cands.length)h+=P.queries.length?'<div class="note small"><span class="spin"></span> Searching GitHub for '+P.queries.map(q=>'"'+esc(q)+'"').join(', ')+'…</div>':'<p class="small muted">No search ideas came back.</p>';
+  else{const pk=WISH.pick;
+    if(!pk)h+='<div class="note small"><span class="spin"></span> Picking the best part…</div>';
+    else if(pk.err)h+='<div class="note warn small">Could not pick one: '+esc(pk.err)+'</div>';
+    else if(pk.best&&pk.best!=='none')h+='<div class="note ok"><b>Salvage pick: '+esc(pk.best)+'</b> covers about '+esc(pk.covers||'?')+' of it. '+esc(pk.why||'')+(pk.missing?' Still to change: '+esc(pk.missing):'')+'</div>';
+    else h+='<div class="note small">None of these is a close match, so building it fresh is the better route. '+esc(pk.why||'')+'</div>';
+    h+='<div class="list">'+WISH.cands.map(r=>{const L=licOf(r);return '<div class="part" data-wp="'+esc(r.full_name)+'" role="button" tabindex="0"><span class="stars">★ '+fmtN(r.stargazers_count)+'</span><div class="nm">'+esc(r.full_name)+'</div><div class="ds">'+esc((r.description||'').slice(0,160))+'</div><div class="meta"><span class="lic '+L.c+'">'+esc(L.t)+'</span><span>'+esc(r.language||'')+'</span><span>updated '+ago(r.pushed_at)+'</span></div></div>'}).join('')+'</div>'}
+  $('#wishOut').innerHTML=h}
+$('#wishOut').addEventListener('click',e=>{const t=e.target;if(!WISH)return;const P=WISH.P;
+  const wp=t.closest('[data-wp]');if(wp){openPart(WISH.cands.find(r=>r.full_name===wp.dataset.wp));return}
+  if(t.id==='wBuild'){WISHHINT=Array.isArray(P.fields_hint)?P.fields_hint:[];startBuildFromIdea(wishIdea(P))}
+  if(t.id==='wSave'){if(!ideas.some(x=>x.wish&&x.title===P.title)){ideas.unshift(Object.assign(wishIdea(P),{status:'Idea',notes:(P.twist?'Twist: '+P.twist+'\n':'')+(P.watch_out?'Watch out: '+P.watch_out:''),savedAt:new Date().toISOString()}));saveIdeas()}t.textContent='Saved'}});
+function wishIdea(P){const s=P.source||{};return {id:Date.now().toString(36),wish:true,title:P.title||'My tool',pitch:P.pitch||P.wish,st:P.starter,src:{name:s.name||'',short:s.why||'',url:s.url||'',path:s.path||'',cat:'Wish',doc:''},money:[],saved:true}}
+
+/* ====================== MOAT CHECK: is there a gap? ====================== */
+async function moatCheck(I,btn){if(needKey())return;const out=$('#gapOut');btn.disabled=true;busy(out,'Reading the similar projects…');
+  try{const list=(I._sim||[]).map(r=>r.n+' | ★'+r.s+' | updated '+r.u+' | '+r.d).join('\n')||'(none found)';
+    const res=await ai({system:'You judge whether a small free web tool idea is worth building, given similar GitHub projects. Be blunt and specific. Reply with JSON only: {"verdict":"wide open|room for a better one|crowded","closest":"owner/name or none","gap":"what the existing ones miss, one or two sentences","sharper":"a rewritten one-sentence pitch that aims at the gap","first_feature":"the one feature to build first"}',
+      user:'Idea: '+I.title+'. '+I.pitch+'\nSimilar projects found on GitHub ('+(I._simN||0)+' total, top ones):\n'+list,max:500});
+    const d=res.data;I._sharper=d.sharper;const cls=/open/i.test(d.verdict)?'fresh':/crowd/i.test(d.verdict)?'crowded':'some';
+    out.innerHTML='<div class="lbl">AI verdict</div><span class="verdict '+cls+'">'+esc(d.verdict||'')+'</span>'+(d.closest&&d.closest!=='none'?'<p class="small" style="margin:6px 0">Closest: '+esc(d.closest)+'</p>':'')+'<p style="margin:6px 0"><b>The gap:</b> '+esc(d.gap||'')+'</p><p style="margin:6px 0"><b>Sharper pitch:</b> '+esc(d.sharper||'')+'</p><p style="margin:6px 0"><b>Build first:</b> '+esc(d.first_feature||'')+'</p>'+(d.sharper?'<button class="btn ghost sm" id="iSharper">Use the sharper pitch</button>':'')+costLine(res)}
+  catch(e){errBox(out,e)}btn.disabled=false}
+
+/* ====================== X-RAY: what's inside a part before you copy it ====================== */
+const TRACK={'google-analytics.com':'Google Analytics','googletagmanager.com':'Google Tag Manager','connect.facebook.net':'Facebook pixel','static.hotjar.com':'Hotjar session recording','script.hotjar.com':'Hotjar session recording','clarity.ms':'Microsoft Clarity session recording','cdn.mxpnl.com':'Mixpanel','cdn.segment.com':'Segment','fullstory.com':'FullStory session recording','mc.yandex.ru':'Yandex Metrica','cdn.amplitude.com':'Amplitude','static.cloudflareinsights.com':'Cloudflare analytics','plausible.io':'Plausible (privacy-friendly analytics)','gc.zgo.at':'GoatCounter (privacy-friendly analytics)','umami.is':'Umami analytics','statcounter.com':'StatCounter'};
+const ADS={'pagead2.googlesyndication.com':'Google AdSense','googlesyndication.com':'Google ads','doubleclick.net':'DoubleClick ads','propellerads.com':'PropellerAds','popads.net':'PopAds pop-ups','adsterra.com':'Adsterra','carbonads.com':'Carbon ads','buysellads.com':'BuySellAds','media.net':'Media.net ads'};
+const CDN=/^(cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|code\.jquery\.com|ajax\.googleapis\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|stackpath\.bootstrapcdn\.com|maxcdn\.bootstrapcdn\.com|cdn\.tailwindcss\.com|esm\.sh|cdn\.skypack\.dev|use\.fontawesome\.com|kit\.fontawesome\.com|cdn\.plot\.ly|d3js\.org|api\.mapbox\.com|unpkg\.io|tile\.openstreetmap\.org|[a-c]\.tile\.openstreetmap\.org)$/i;
+const hostOf=u=>{try{return new URL(u,'https://x.invalid/').hostname.toLowerCase()}catch(e){return ''}};
+const matchHost=(h,map)=>{for(const k of Object.keys(map))if(h===k||h.endsWith('.'+k))return map[k];return null};
+async function fetchPartFiles(full,branch,dir){const base=rawURL(full,branch,dir);const r=await fetch(base+'index.html',{cache:'no-store'});if(!r.ok)throw new Error('Could not read its index.html ('+r.status+').');
+  const html=await r.text();const files=[['index.html',html]];
+  const locals=[...html.matchAll(/<script\b[^>]*\bsrc=["']([^"'#?]+)["']/gi),...html.matchAll(/<link\b[^>]*rel=["']?stylesheet["']?[^>]*href=["']([^"'#?]+)["']/gi),...html.matchAll(/<link\b[^>]*href=["']([^"'#?]+\.css)["'][^>]*>/gi)].map(m=>m[1])
+    .filter(s=>!/^([a-z]+:)?\/\//i.test(s)&&!s.startsWith('/')&&!/\.min\.(js|css)$/i.test(s)).map(s=>s.replace(/^\.\//,''));
+  let total=html.length;for(const p of [...new Set(locals)].slice(0,6)){if(p.includes('..'))continue;try{const t=await (await fetch(base+p)).text();if(total+t.length>400000)break;total+=t.length;files.push([p,t])}catch(e){}}
+  return files}
+function scanFiles(files){const code=files.map(f=>f[1]).join('\n');const F=[];const add=(lv,t,d)=>F.push({lv,t,d});
+  const urls=[...code.matchAll(/https?:\/\/[a-z0-9.-]+\.[a-z]{2,}[^\s"'`)<>]*/gi)].map(m=>m[0]);
+  const html=files[0][1];const scriptHosts=new Set([...html.matchAll(/<script\b[^>]*\bsrc=["']((?:https?:)?\/\/[^"']+)["']/gi)].map(m=>hostOf(m[1].replace(/^\/\//,'https://'))));
+  const hosts=new Set(urls.map(hostOf).filter(h=>h&&!/^(www\.)?(w3\.org|schema\.org|github\.com|githubusercontent\.com|opensource\.org|creativecommons\.org|mozilla\.org|example\.com|localhost)$/.test(h)&&!/(^|\.)github\.io$/.test(h)&&!/\.(svg|png)$/.test(h)));
+  if(/coinhive|cryptonight|coin-hive|crypto-loot|webminer|jsecoin|minero\.cc|monerominer|deepMiner|coinimp/i.test(code))add('bad','Contains crypto-mining code','It would use visitors\' phones and computers to mine cryptocurrency for someone else.');
+  const ox=(code.match(/_0x[0-9a-f]{4,6}/gi)||[]).length,packed=/eval\(\s*function\s*\(\s*p\s*,\s*a\s*,\s*c\s*,\s*k\s*,\s*e/.test(code),b64=/["'`][A-Za-z0-9+/=]{3000,}["'`]/.test(code)&&/atob\(|Buffer\.from/.test(code);
+  if(ox>25||packed||b64)add('bad','Code is deliberately scrambled','Someone made part of it hard to read on purpose. Honest open-source code rarely does this.');
+  else if(/\beval\s*\(|new\s+Function\s*\(/.test(code))add('warn','Runs code it builds on the fly','It uses eval or new Function. Often harmless in calculators and games, but it is how shady code hides.');
+  const tr=new Set(),ad=new Set();hosts.forEach(h=>{const t=matchHost(h,TRACK);if(t)tr.add(t);const a=matchHost(h,ADS);if(a)ad.add(a)});
+  if(/gtag\(|ga\(\s*['"]create/.test(code))tr.add('Google Analytics');if(/adsbygoogle/.test(code))ad.add('Google AdSense');
+  tr.forEach(t=>add(/privacy/.test(t)?'info':'warn','Counts visitors with '+t,/privacy/.test(t)?'Counts visits without following people around. Remove it or swap in your own account.':'It reports visitors to the original author\'s account, not yours. Remove it or replace it before you publish.'));
+  ad.forEach(a=>add('warn','Shows ads from '+a,'The ad money would go to the original author. Remove it before you publish.'));
+  const readsData=/localStorage|sessionStorage|document\.cookie|indexedDB/.test(code);
+  const sends=/fetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket|\$\.(ajax|post)|axios\./.test(code);
+  const other=[...hosts].filter(h=>!CDN.test(h)&&!matchHost(h,TRACK)&&!matchHost(h,ADS));
+  if(readsData&&sends&&other.length)add('warn','Reads saved browser data and also talks to other sites','Usually just an app saving your settings and loading data. Still, publish copies in your separate yard (see Setup) so it can never see your other apps\' keys.');
+  const forms=[...code.matchAll(/<form\b[^>]*action=["'](https?:\/\/[^"']+)["']/gi)].map(m=>hostOf(m[1]));if(forms.length)add('warn','A form sends what people type to '+[...new Set(forms)].join(', '),'Check that is something you want before you publish.');
+  if(/serviceWorker\.register/.test(code))add('info','Installs a background helper','A service worker lets it work offline. Normal for installable web apps.');
+  const ext=[...scriptHosts].filter(Boolean);if(ext.length)add('info','Loads code from '+ext.join(', '),CDN.test(ext[0])?'These are common, well-known code libraries.':'Code from other sites runs inside the page, so it can change without you knowing.');
+  if(other.length)add('info','Talks to '+other.slice(0,6).join(', ')+(other.length>6?' and '+(other.length-6)+' more':''),'These are the other sites it contacts. Data apps need some.');
+  if(!hosts.size)add('ok','Runs entirely on its own','It does not contact any other site.');
+  add('info',files.length+' file'+(files.length===1?'':'s')+' checked, '+(code.length<1024?'under 1':fmtN(Math.round(code.length/1024)))+' KB','A pattern scan of the page and its own scripts. It catches the usual tricks, not every possible one.');
+  const level=F.some(f=>f.lv==='bad')?'danger':F.some(f=>f.lv==='warn')?'check':'clean';return {F,level,files,code}}
+async function xrayPart(r,a){const box=$('#ptXr');if(!box)return;
+  if(!a.ok){box.innerHTML='<p class="small muted">X-ray reads web pages, and this part has no page to publish.</p>';return}
+  busy(box,'Reading its files…');const dir=a.path==='/docs'?'docs/':'';
+  try{const files=await fetchPartFiles(r.full_name,a.branch,dir);if(curPart!==r)return;const S2=scanFiles(files);r._files=files;r._scan=S2;
+    const head={clean:'Looks clean',check:'Check these first',danger:'Don\'t publish this'}[S2.level];
+    box.innerHTML='<span class="verdict '+S2.level+'">'+head+'</span><div style="margin-top:8px">'+S2.F.map(f=>'<div class="find"><span class="dot '+f.lv+'"></span><div><b>'+esc(f.t)+'</b><span>'+esc(f.d)+'</span></div></div>').join('')+'</div>'+
+      '<button class="btn ghost wide" id="xrExplain" style="margin-top:10px">Explain it in plain English</button><div class="aicost">'+esc(aiEstText(Math.min(S2.code.length,36000)+3000,700))+'</div><div id="xrOut"></div>';
+    if(typeof remixReady==='function')remixReady(r)}
+  catch(e){if(curPart===r)errBox(box,e)}}
+async function xrayExplain(r,btn){if(needKey())return;const out=$('#xrOut');btn.disabled=true;busy(out,'Reading the code…');
+  try{let rd='';try{rd=await gh('/repos/'+r.full_name+'/readme',{accept:'application/vnd.github.raw'})}catch(e){}
+    const S2=r._scan;const res=await ai({system:'You explain open-source web tools to a person with no coding background who wants to copy one, make it theirs and publish it free on GitHub Pages. Be concrete and blunt. Reply with JSON only: {"what":"two plain sentences on what it does","for_whom":"who would use it","make_it_yours":["three specific changes they could ask for in one sentence each, like Change the title and colours to my brand"],"risk":{"level":"low|medium|high","why":"one sentence that takes the scan findings into account"},"effort":"publish as-is|small changes|needs a coder","verdict":"one blunt sentence: worth salvaging or not, and why"}',
+      user:'Project: '+r.full_name+' (★'+r.stargazers_count+', license '+licOf(r).t+')\nDescription: '+(r.description||'')+'\nScan findings:\n'+S2.F.map(f=>'- ['+f.lv+'] '+f.t).join('\n')+'\nRead-me (start):\n'+String(rd||'').slice(0,3000)+'\n\nCode (start):\n'+S2.code.slice(0,36000),max:800});
+    const d=res.data;const rk=d.risk||{};const cls=rk.level==='high'?'danger':rk.level==='medium'?'check':'clean';
+    out.innerHTML='<div class="tag"><div class="nm">'+esc(r.name)+'</div><div class="pitch">'+esc(d.what||'')+'</div>'+(d.for_whom?'<p style="margin:4px 0">For '+esc(String(d.for_whom).replace(/^for\s+/i,''))+'.</p>':'')+
+      '<div class="lbl">Risk</div><span class="verdict '+cls+'">'+esc(rk.level||'?')+'</span> <span class="small">'+esc(rk.why||'')+'</span>'+
+      '<div class="lbl">Effort</div><p style="margin:2px 0">'+esc(d.effort||'')+'</p>'+
+      '<div class="lbl">Make it yours</div><div class="chips" style="margin-top:6px">'+(d.make_it_yours||[]).slice(0,4).map(x=>'<button class="btn ghost sm" data-ask="'+esc(x)+'" style="text-align:left;height:auto;line-height:1.3">'+esc(x)+'</button>').join('')+'</div>'+
+      '<div class="lbl">Verdict</div><p style="margin:2px 0"><b>'+esc(d.verdict||'')+'</b></p>'+costLine(res)+'</div>'}
+  catch(e){errBox(out,e)}btn.disabled=false}
+
+/* ====================== REMIX: change an app by describing it ====================== */
+const RX_MAX=180000;let RX=null;
+const RX_SYS='You change existing web apps for a person with no coding background. You get the app\'s files and one request. Reply with JSON only:\n{"summary":"one plain sentence on what you changed","edits":[{"file":"index.html","find":"exact text copied from that file","replace":"the new text"}],"note":"anything they should know, or empty"}\n'+
+ 'Rules: every "find" must be copied character for character from the named file and be long enough to appear there exactly once (a whole line or more). Edits must not overlap. Make the smallest set of edits that fully does the request, and keep the app working on phones. Keep license and credit notices. Never add trackers, ads, crypto code or scripts from new sites unless asked. Never put keys or passwords in the code. If the request cannot work in a static web page, explain why in "note" and return no edits.';
+function rxFilesText(files){return files.map(([p,c])=>'=== FILE: '+p+' ('+c.length+' characters) ===\n'+c).join('\n\n')}
+function applyEdits(files,edits){const map=new Map(files.map(f=>[f[0],f[1]]));const fails=[];let n=0;
+  for(const e of edits||[]){const p=map.has(e.file)?e.file:(map.size===1||!e.file?files[0][0]:null);if(!p||typeof e.find!=='string'||!e.find){fails.push({e,why:'unknown file or empty find'});continue}
+    let t=map.get(p);const c=t.split(e.find).length-1;
+    if(c===1){t=t.replace(e.find,()=>String(e.replace==null?'':e.replace));map.set(p,t);n++;continue}
+    if(c>1){fails.push({e,why:'appears '+c+' times'});continue}
+    const toks=e.find.trim().split(/\s+/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));const re=new RegExp(toks.join('\\s+'),'g');const ms=[...t.matchAll(re)];
+    if(ms.length===1){const m=ms[0];t=t.slice(0,m.index)+String(e.replace==null?'':e.replace)+t.slice(m.index+m[0].length);map.set(p,t);n++}else fails.push({e,why:ms.length?'appears '+ms.length+' times':'not found'})}
+  return {files:files.map(([p])=>[p,map.get(p)]),fails,n}}
+async function runRemix(ask){const box=$('#rxOut');busy(box,'Making the change… this can take up to a minute.');$('#rxGo').disabled=true;
+  try{const base=RX.cur;const user='Request: '+ask+'\n\n'+rxFilesText(base);let res=await ai({code:true,system:RX_SYS,user,max:8000,temp:0.2});let A=applyEdits(base,res.data.edits);let cost=res.cost;
+    if(A.fails.length&&res.data.edits&&res.data.edits.length){busy(box,'Fixing '+A.fails.length+' edit'+(A.fails.length===1?'':'s')+' that didn\'t match…');
+      const res2=await ai({code:true,system:RX_SYS,history:[{role:'user',content:user},{role:'assistant',content:res.raw}],user:'These edits could not be applied: '+A.fails.map(f=>JSON.stringify(f.e.find.slice(0,120))+' ('+f.why+')').join('; ')+'. Reply again with the complete corrected JSON for the whole request. Copy every "find" exactly from the files.',max:8000,temp:0.1,fresh:true});
+      const A2=applyEdits(base,res2.data.edits);cost+=res2.cost;if(A2.fails.length<A.fails.length||A2.n>A.n){A=A2;res=res2}}
+    const d=res.data;if(!A.n){box.innerHTML='<div class="note warn">No change made. '+esc(d.note||(A.fails.length?'The edits did not match the code. Try asking in different words, or pick a stronger code model in Setup.':''))+'</div>';$('#rxGo').disabled=false;return}
+    RX.hist.push({ask,summary:d.summary||ask,prev:base,edits:(d.edits||[]).filter(e=>!A.fails.some(f=>f.e===e)),note:d.note||'',fails:A.fails.length,cost,cached:res.cached});RX.cur=A.files;$('#rxIn').value='';drawRemix();rxPreview()}
+  catch(e){errBox(box,e)}$('#rxGo').disabled=false}
+function rxChanged(){return RX.cur.filter(([p,c])=>{const o=RX.orig.find(f=>f[0]===p);return !o||o[1]!==c})}
+function drawRemix(){const box=$('#rxOut');if(!RX){box.innerHTML='';return}const H=RX.hist;
+  if(!H.length){box.innerHTML='';return}const last=H[H.length-1],ch=rxChanged();
+  box.innerHTML='<div class="tag"><div class="nm">'+(H.length===1?'1 change':H.length+' changes')+' ready</div>'+
+   H.map((h,i)=>'<p style="margin:4px 0"><b>'+(i+1)+'.</b> '+esc(h.summary)+(h.fails?' <span class="small">('+h.fails+' part'+(h.fails===1?'':'s')+' could not be applied)</span>':'')+'</p>').join('')+
+   (last.note?'<p class="small" style="margin:6px 0">'+esc(last.note)+'</p>':'')+
+   '<details class="edit"><summary>Show the code changes ('+last.edits.length+')</summary>'+last.edits.map(e=>'<div class="small" style="margin-top:6px">'+esc(e.file||'index.html')+'</div><pre class="code old">'+esc(String(e.find).slice(0,1200))+'</pre><pre class="code new">'+esc(String(e.replace||'').slice(0,1200))+'</pre>').join('')+'</details>'+
+   '<div class="row" style="margin-top:10px"><button class="btn ghost sm" id="rxPrev">Preview</button><button class="btn ghost sm" id="rxUndo">Undo last</button><button class="btn ghost sm" id="rxDl">Download</button></div>'+
+   '<button class="btn wide" id="rxPub" style="margin-top:10px">'+(RX.mode==='mine'?'Save to GitHub':'Copy to my GitHub with these changes')+'</button>'+
+   '<div class="small" style="margin-top:8px">'+(last.cached?'Reused a saved answer, no charge.':'This change cost '+money(last.cost)+'.')+' '+ch.length+' file'+(ch.length===1?'':'s')+' changed.</div><ul class="steps" id="rxSteps"></ul></div><div id="rxPrevBox"></div>'}
+function rxPreview(){const box=$('#rxPrevBox');if(!box)return;let html=RX.cur[0][1];const base='https://cdn.jsdelivr.net/gh/'+RX.full+'@'+RX.branch+'/'+RX.dir;
+  for(const [p,c] of RX.cur.slice(1)){const o=RX.orig.find(f=>f[0]===p);if(o&&o[1]===c)continue;const q=p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    if(/\.css$/i.test(p))html=html.replace(new RegExp('<link\\b[^>]*href=["\'](?:\\./)?'+q+'["\'][^>]*>','i'),()=>'<style>'+c+'</style>');
+    else html=html.replace(new RegExp('<script\\b([^>]*)\\bsrc=["\'](?:\\./)?'+q+'["\']([^>]*)>\\s*<\/script>','i'),(m,a1,a2)=>'<script'+a1+a2+'>'+c.replace(/<\/script/gi,'<\\/script')+'<\/script>')}
+  const tagB='<base href="'+base+'">';html=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,m=>m+tagB):tagB+html;
+  const f=document.createElement('iframe');f.className='prev';f.title='Preview of your changed version';f.setAttribute('sandbox','allow-scripts allow-popups allow-forms allow-modals');f.srcdoc=html;
+  box.innerHTML='<p class="small muted" style="margin:12px 0 6px">Preview. Anything that saves data only works once it\'s published.</p>';box.appendChild(f)}
+function remixShell(intro){return '<p class="small muted" style="margin-top:0">'+intro+'</p><textarea id="rxIn" class="plain" placeholder="Make it orange and black, put my name in the title, and remove the ads"></textarea><div class="chips" id="rxAsks" style="margin-top:8px"></div><button class="btn wide" id="rxGo" style="margin-top:10px">Make the change</button><div class="aicost" id="rxCost"></div><div id="rxOut"></div>'}
+function rxCostLine(){const n=RX?RX.cur.reduce((s,f)=>s+f[1].length,0):0;$('#rxCost').textContent=aiEstText(n+1500,2500,true)}
+async function remixPart(r,a){const box=$('#ptRx');if(!box)return;
+  if(!a.ok){box.innerHTML='<p class="small muted">Only parts that can be published as a web page can be changed here.</p>';return}
+  if(licOf(r).c==='none'){box.innerHTML='<p class="small muted">This part has no license, so you may not copy or change it.</p>';return}
+  box.innerHTML='<p class="small muted">Waiting for X-ray to finish reading the files…</p>'}
+function remixReady(r){const box=$('#ptRx');if(!box||curPart!==r||!r._files||!r._an||!r._an.ok||licOf(r).c==='none')return;const total=r._files.reduce((s,f)=>s+f[1].length,0);
+  if(total>RX_MAX){box.innerHTML='<p class="small muted">This one is too big to change by talking ('+fmtN(Math.round(total/1024))+' KB). Small single-page apps work best.</p>';return}
+  RX={mode:'part',part:r,full:r.full_name,branch:r._an.branch,dir:r._an.path==='/docs'?'docs/':'',orig:r._files.map(f=>[f[0],f[1]]),cur:r._files.map(f=>[f[0],f[1]]),hist:[]};
+  box.innerHTML=remixShell('Describe what your copy should do differently. Salvage changes the code, shows you a preview, and only touches GitHub when you say so. Files it can change: '+r._files.map(f=>f[0]).join(', ')+'.');rxCostLine()}
+async function openMineRemix(full,defBr){if(needToken())return;openSheet(full);curPart=null;$('#shBody').innerHTML='<h2 style="margin-top:8px">Change it by talking</h2><div id="ptRx"></div>';const box=$('#ptRx');busy(box,'Reading your app…');
+  try{let branch=defBr,dir='';try{const p=await gh('/repos/'+full+'/pages');if(p&&p.source){branch=p.source.branch;dir=p.source.path==='/docs'?'docs/':''}}catch(e){}
+    const files=[];const getF=async path=>{const j=await gh('/repos/'+full+'/contents/'+path+'?ref='+encodeURIComponent(branch));return new TextDecoder().decode(b64u8(String(j.content||'').replace(/\s/g,'')))};
+    const html=await getF(dir+'index.html');files.push(['index.html',html]);
+    const locals=[...html.matchAll(/<script\b[^>]*\bsrc=["']([^"'#?]+)["']/gi),...html.matchAll(/<link\b[^>]*href=["']([^"'#?]+\.css)["'][^>]*>/gi)].map(m=>m[1]).filter(s=>!/^([a-z]+:)?\/\//i.test(s)&&!s.startsWith('/')&&!s.includes('..')&&!/\.min\./.test(s)).map(s=>s.replace(/^\.\//,''));
+    let total=html.length;for(const p of [...new Set(locals)].slice(0,6)){try{const t=await getF(dir+p);if(total+t.length>RX_MAX)break;total+=t.length;files.push([p,t])}catch(e){}}
+    if(total>RX_MAX){box.innerHTML='<div class="note warn small">This app is too big to change by talking ('+fmtN(Math.round(total/1024))+' KB).</div>';return}
+    const [owner,name]=full.split('/');RX={mode:'mine',owner,name,full,branch,dir,orig:files.map(f=>[f[0],f[1]]),cur:files.map(f=>[f[0],f[1]]),hist:[]};
+    box.innerHTML=remixShell('Describe what should change in <b>'+esc(full)+'</b>. You get a preview first. Saving makes a new version on GitHub, and the old one stays in its history. Files it can change: '+files.map(f=>esc(f[0])).join(', ')+'.');rxCostLine();
+    const sc=scanFiles(files);if(sc.level!=='clean')box.insertAdjacentHTML('afterbegin','<div class="note warn small">X-ray found something worth a look in this app: '+esc(sc.F.filter(f=>f.lv!=='info'&&f.lv!=='ok').map(f=>f.t).join('; '))+'.</div>')}
+  catch(e){errBox(box,e)}}
+$('#shBody').addEventListener('click',async e=>{const t=e.target;
+  if(t.id==='xrExplain'&&curPart)xrayExplain(curPart,t);
+  if(t.dataset&&t.dataset.ask!=null){const i=$('#rxIn');if(i){i.value=t.dataset.ask;i.scrollIntoView({behavior:'smooth',block:'center'});i.focus()}}
+  if(!RX)return;
+  if(t.id==='rxGo'){const ask=$('#rxIn').value.trim();if(ask.length<4){toast('Describe the change first');return}if(needKey())return;runRemix(ask)}
+  if(t.id==='rxPrev')rxPreview();
+  if(t.id==='rxUndo'){const h=RX.hist.pop();if(h){RX.cur=h.prev;$('#rxIn').value=h.ask}drawRemix();if(RX.hist.length)rxPreview();rxCostLine()}
+  if(t.id==='rxDl'){for(const [p,c] of rxChanged())dl(p.split('/').pop(),c,/\.css$/.test(p)?'text/css':/\.js$/.test(p)?'text/javascript':'text/html')}
+  if(t.id==='rxPub'){if(needToken())return;const ch=rxChanged();if(!ch.length){toast('Nothing changed yet');return}const summary=RX.hist.map(h=>h.summary).join(' ').slice(0,200);t.disabled=true;
+    if(RX.mode==='part'){await copyAndPublish(RX.part,RX.part._an,$('#rxSteps'),{summary,files:ch.map(([p,c])=>[RX.dir+p,c])})}
+    else{const step=stepper($('#rxSteps'));let s;try{s=step('Saving '+ch.length+' file'+(ch.length===1?'':'s')+' to GitHub…');for(const [p,c] of ch)await putFile(RX.owner,RX.name,RX.dir+p,c,'Change with Salvage: '+summary,RX.branch);
+      s.done('Saved. GitHub keeps the old version in the repo\'s history.');RX.orig=RX.cur.map(f=>[f[0],f[1]]);
+      const live='https://'+RX.owner.toLowerCase()+'.github.io/'+RX.name+'/';step('').done('The live site updates in about a minute: <a href="'+esc(live)+'" target="_blank" rel="noopener">'+esc(live)+'</a>')}
+      catch(err){(s||step('Save')).err(err.message)}}
+    t.disabled=false}});
+$('#shBody').addEventListener('input',e=>{if(e.target.id==='rxIn'&&RX)rxCostLine()});
+
+/* ====================== WELD: two parts become one new idea ====================== */
+$('#weldGo').onclick=async()=>{if(WELD.length!==2)return;if(needKey())return;const out=$('#weldOut'),btn=$('#weldGo');const P2=WELD.map(f=>parts.find(p=>p.full_name===f)).filter(Boolean);if(P2.length!==2)return;
+  btn.disabled=true;busy(out,'Welding…');
+  try{const res=await ai({temp:0.8,system:'You invent one new, specific, free single-page web tool by combining what two existing open-source GitHub projects do. Aim for something few people have made, that a non-coder could build by copying one project and adding the other\'s idea. Salvage starters: viewer, robot, directory, tracker, links. Reply with JSON only: {"title":"2 to 5 words","pitch":"one plain sentence","why_it_works":"one sentence","base":"owner/name of the project to copy as the starting point","steps":["three plain steps"],"starter":"viewer|robot|directory|tracker|links"}',
+      user:P2.map((p,i)=>'Part '+(i+1)+': '+p.full_name+' (★'+p.stargazers_count+', '+(p.language||'?')+'): '+(p.description||'')).join('\n'),max:600});
+    const d=res.data;WELD.idea=d;
+    out.innerHTML='<div class="tag"><div class="nm">'+esc(d.title||'Welded idea')+'</div><div class="pitch">'+esc(d.pitch||'')+'</div><p class="small" style="margin:4px 0">'+esc(d.why_it_works||'')+'</p><div class="lbl">How</div><ul>'+(d.steps||[]).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'+(d.base?'<p class="small">Start from '+esc(d.base)+'.</p>':'')+
+      '<div class="row" style="margin-top:10px"><button class="btn sm" id="wdSave">Save idea</button>'+(parts.some(p=>p.full_name===d.base)?'<button class="btn ghost sm" id="wdOpen">Open the base part</button>':'')+'</div>'+costLine(res)+'</div>'}
+  catch(e){errBox(out,e)}btn.disabled=false};
+$('#weldOut').addEventListener('click',e=>{const d=WELD.idea;if(!d)return;
+  if(e.target.id==='wdSave'){ideas.unshift({id:Date.now().toString(36),wish:true,title:d.title,pitch:d.pitch,st:STARTERS[d.starter]?d.starter:'viewer',src:{name:d.base||'',short:'',url:'',path:'',cat:'Weld',doc:''},money:[],status:'Idea',notes:(d.steps||[]).join('\n'),savedAt:new Date().toISOString()});saveIdeas();drawMine();e.target.textContent='Saved'}
+  if(e.target.id==='wdOpen')openPart(parts.find(p=>p.full_name===d.base))});
+
 /* ====================== boot ====================== */
-drawTokState();drawReels();drawIdea();drawSources();drawBuild();drawMine();
+drawTokState();drawReels();drawIdea();drawSources();drawBuild();drawMine();drawAI();drawWishEx();
 const h0=location.hash.slice(1);if(['parts','build','mine','setup'].includes(h0))go(h0);
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['ideas','parts','build','mine','setup'].includes(v))go(v)});
 </script>
